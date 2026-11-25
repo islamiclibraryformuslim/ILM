@@ -33,4 +33,19 @@ describe.skipIf(!process.env.DATABASE_URL)("postgres rate limiter", () => {
       await prisma.rateLimitCounter.deleteMany({ where: { key } });
     }
   });
+
+  it("clears a counter when reset is called", async () => {
+    const key = `test-rate-limit:${randomUUID()}`;
+    const limiter = new PostgresRateLimiter({ limit: 1, windowMs: 60_000 });
+
+    try {
+      expect((await limiter.consume(key)).allowed).toBe(true);
+      expect((await limiter.consume(key)).allowed).toBe(false);
+
+      await limiter.reset(key);
+      expect((await limiter.consume(key)).allowed).toBe(true);
+    } finally {
+      await prisma.rateLimitCounter.deleteMany({ where: { key } });
+    }
+  });
 });

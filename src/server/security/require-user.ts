@@ -1,29 +1,48 @@
+import type { Session } from "next-auth";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/auth";
-import { prisma } from "@/lib/db/prisma";
-import type { Role } from "@/modules/auth/roles";
+import { resolveActiveActor, type ActiveActor } from "@/server/security/account-status";
 
-export async function requireUser() {
-  const session = await auth();
-  if (!session?.user?.id) {
-    redirect("/login");
-  }
-  return session.user;
+export type PageActor = Session["user"] & ActiveActor;
+
+export interface PageGuardDependencies {
+  getSession: () => Promise<Session | null>;
+  resolveActor: (userId: string) => Promise<ActiveActor | null>;
 }
 
-export async function requireUserWithFreshRoles() {
-  const sessionUser = await requireUser();
-  const assignments = await prisma.userRole.findMany({
-    where: {
-      userId: sessionUser.id,
-      revokedAt: null,
-      OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-    },
-    select: { role: { select: { name: true } } },
-  });
+const defaultPageGuardDependencies: PageGuardDependencies = {
+  getSession: async () => auth(),
+  resolveActor: async (userId) => resolveActiveActor(userId),
+};
 
-  return {
-    ...sessionUser,
-    roles: assignments.map((assignment) => assignment.role.name as Role),
-  };
+export async function resolvePageActor(
+  deps: PageGuardDependencies = defaultPageGuardDependencies,
+): Promise<PageActor | null> {
+  const session = await deps.getSession();
+  if (!session?.user?.id) {
+    return null;
+  }
+
+  const actor = await deps.resolveActor(session.user.id);
+  if (!actor) {
+    return null;
+  }
+
+  return { ...session.user, ...actor };
+}
+
+export async function requireUser(
+  deps: PageGuardDependencies = defaultPageGuardDependencies,
+): Promise<PageActor> {
+  const actor = await resolvePageActor(deps);
+  if (!actor) {
+    redirect("/login");
+  }
+  return actor;
+}
+
+export async function requireUserWithFreshRoles(
+  deps: PageGuardDependencies = defaultPageGuardDependencies,
+): Promise<PageActor> {
+  return requireUser(deps);
 }

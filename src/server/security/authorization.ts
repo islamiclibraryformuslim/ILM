@@ -1,8 +1,9 @@
+import type { Session } from "next-auth";
 import { auth } from "@/lib/auth/auth";
-import { prisma } from "@/lib/db/prisma";
 import { ForbiddenError, UnauthorizedError } from "@/lib/errors/app-error";
 import { assertPermission, permissionsForRoles, type Permission } from "@/modules/auth/rbac";
 import type { Role } from "@/modules/auth/roles";
+import { resolveActiveActor, type ActiveActor } from "@/server/security/account-status";
 
 export interface ApiActor {
   id: string;
@@ -12,61 +13,59 @@ export interface ApiActor {
   permissions: Set<Permission>;
 }
 
-export async function getApiActor(): Promise<ApiActor | null> {
-  const session = await auth();
+export interface ApiActorDependencies {
+  getSession: () => Promise<Session | null>;
+  resolveActor: (userId: string) => Promise<ActiveActor | null>;
+}
+
+const defaultApiActorDependencies: ApiActorDependencies = {
+  getSession: async () => auth(),
+  resolveActor: async (userId) => resolveActiveActor(userId),
+};
+
+export async function getApiActor(
+  deps: ApiActorDependencies = defaultApiActorDependencies,
+): Promise<ApiActor | null> {
+  const session = await deps.getSession();
   if (!session?.user?.id) {
     return null;
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      id: true,
-      email: true,
-      name: true,
-      isActive: true,
-      isSuspended: true,
-      roles: {
-        where: {
-          revokedAt: null,
-          OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-        },
-        select: { role: { select: { name: true } } },
-      },
-    },
-  });
-
-  if (!user || !user.isActive || user.isSuspended) {
+  const actor = await deps.resolveActor(session.user.id);
+  if (!actor) {
     return null;
   }
 
-  const roles = user.roles.map((assignment) => assignment.role.name as Role);
-
   return {
-    id: user.id,
-    email: user.email,
-    name: user.name ?? user.email,
-    roles,
-    permissions: permissionsForRoles(roles),
+    ...actor,
+    permissions: permissionsForRoles(actor.roles),
   };
 }
 
-export async function requireApiActor(): Promise<ApiActor> {
-  const actor = await getApiActor();
+export async function requireApiActor(
+  deps: ApiActorDependencies = defaultApiActorDependencies,
+): Promise<ApiActor> {
+  const actor = await getApiActor(deps);
   if (!actor) {
     throw new UnauthorizedError();
   }
   return actor;
 }
 
-export async function requireApiPermission(permission: Permission): Promise<ApiActor> {
-  const actor = await requireApiActor();
+export async function requireApiPermission(
+  permission: Permission,
+  deps: ApiActorDependencies = defaultApiActorDependencies,
+): Promise<ApiActor> {
+  const actor = await requireApiActor(deps);
   assertPermission(actor.roles, permission);
   return actor;
 }
 
-export async function requireApiRole(role: Role): Promise<ApiActor> {
-  const actor = await requireApiActor();
+export async function requireApiRole(
+  role: Role,
+  deps: ApiActorDependencies = defaultApiActorDependencies,
+): Promise<ApiActor> {
+  const actor = await requireApiActor(deps);
   if (!actor.roles.includes(role)) {
     throw new ForbiddenError("Access denied");
   }

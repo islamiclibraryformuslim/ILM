@@ -2,25 +2,30 @@
 
 ## Prerequisites
 
-- Node.js 20.19+ or 22+
-- PostgreSQL 16
+- Node.js 22 (matches the container image)
+- PostgreSQL 16 (matches the Compose image)
 - HTTPS termination
 - Secret manager or encrypted environment store
 - Backup destination outside the application database
 
 ## Environment
 
-Copy `.env.example` and set:
+Copy `.env.example` and set every production value. Do not commit `.env`.
 
 | Variable | Requirement |
 |---|---|
-| `DATABASE_URL` | Pooled PostgreSQL connection string used by Prisma |
-| `AUTH_SECRET` | Long random secret; rotate on exposure |
-| `AUTH_TRUST_HOST` | `true` only behind trusted host/proxy configuration |
-| `NEXT_PUBLIC_APP_URL` | Public canonical origin for sitemap and callbacks |
-| `LOG_LEVEL` | `info` or `debug` in non-production |
-
-Never commit `.env`.
+| `DATABASE_URL` | PostgreSQL connection string used by the application, migrations, and Postgres rate limiting. Use host `postgres` in Compose and `localhost` for native local runs. |
+| `SHADOW_DATABASE_URL` | Separate database used only by `npm run db:verify`; never point it at `DATABASE_URL`. |
+| `AUTH_SECRET` | Long random secret; rotate on exposure. |
+| `AUTH_TRUST_HOST` | Auth.js host-trust setting; set it deliberately. The application sets Auth.js `AUTH_URL` from `NEXT_PUBLIC_APP_URL`, so a separate `AUTH_URL` or `NEXTAUTH_URL` is not required and conflicting values are overridden. |
+| `TRUST_PROXY` | `true` only behind a single trusted proxy that strips client-supplied forwarding headers and sets the rightmost `X-Forwarded-For` value to the real client address. Compose preserves the existing default of `false`. |
+| `NEXT_PUBLIC_APP_URL` | Public canonical origin for sitemap, CSRF, and Auth.js. Production requires an HTTPS, non-placeholder origin. It is inlined at build time, so set it before `npm run build` and pass the same value as the Docker build argument. |
+| `CSRF_ALLOWED_ORIGINS` | Comma-separated additional allowed origins. Production requires HTTPS, non-placeholder, origin-only values and at least one distinct origin beyond the canonical origin; malformed entries fail validation. |
+| `RATE_LIMIT_BACKEND` | Must be `postgres` in production. |
+| `SESSION_MAX_AGE_SECONDS` | Session lifetime in seconds. |
+| `LOG_LEVEL` | `info` or `debug` in non-production. |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Compose database credentials; `POSTGRES_PASSWORD` is required. |
+| `POSTGRES_PORT`, `APP_PORT` | Loopback host ports published by Compose. |
 
 ## Build and migration
 
@@ -31,32 +36,43 @@ npm run typecheck
 npm run lint
 npm run test
 npm run build
-npm run prisma:migrate:deploy
-npm run prisma:seed
-npm start
 ```
 
-Run migrations as a separate deployment job. Do not run `prisma migrate dev` in production.
+Run migrations as a separate deployment job before starting the application:
+
+```powershell
+npm run prisma:migrate:deploy
+```
+
+Do not run `prisma migrate dev` in production. Do not run `prisma:seed` in production unless the environment is intentionally a demonstration instance.
 
 ## Docker
 
 ```powershell
-docker compose up --build
+docker compose up --build --detach
 ```
 
-The compose file starts PostgreSQL and the application. Replace all example secrets before any non-local deployment.
+Compose passes `NEXT_PUBLIC_APP_URL` as a non-secret build argument and as a runtime variable. It does not pass secrets as build arguments. The application and PostgreSQL ports are bound to loopback by default; terminate TLS at a reverse proxy and override the ports only when the surrounding network requires it.
+
+Compose waits for PostgreSQL readiness but does not run migrations or seed data. Run `prisma migrate deploy` through the agreed deployment job using the same `DATABASE_URL` before exposing the application.
 
 ## Health check
 
-`GET /api/v1/health` returns API identity and version. It does not prove database connectivity; add a database health probe before production monitoring.
+`GET /api/v1/health` returns API identity and version. The Compose and container healthchecks use this endpoint as a liveness probe only; it does not prove database connectivity or migration state.
 
 ## Reverse proxy requirements
 
 - Force HTTPS and HSTS.
-- Forward `X-Forwarded-For` only from trusted proxies.
+- Reject unknown `Host` values; only the canonical host and explicitly configured trusted hosts may reach the application.
+- Strip inbound `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-For` values from clients, then set them to known values at the trusted edge.
 - Preserve the `Origin` header for state-changing requests.
+- Set `TRUST_PROXY=true` only when the proxy strips client-supplied `X-Forwarded-For` and makes the rightmost value the actual client address. With multiple appending proxy hops, client identity degrades to the last trusted hop.
+- Leave `TRUST_PROXY=false` when no trusted proxy supplies client identity; forwarded headers are ignored and all clients share the same bounded source bucket.
+- Block direct network access to the application port so clients cannot set forwarded headers themselves.
 - Do not cache authenticated responses.
-- Set `NEXT_PUBLIC_APP_URL` to the exact canonical origin.
+- Set `NEXT_PUBLIC_APP_URL` to the exact canonical origin before building the image.
+- Set `AUTH_TRUST_HOST` according to the actual proxy topology; Auth.js URL identity comes from `NEXT_PUBLIC_APP_URL`.
+- The application cannot inspect or prove this proxy configuration. These are operational assumptions that must be verified in the target environment.
 
 ## Production gates
 
@@ -69,6 +85,7 @@ Do not deploy publicly until:
 - Backup/restore drill passes.
 - Security review is complete.
 - Payment provider approval exists if donations are enabled.
+- The Docker image, Compose plan, production fail-fast validation, and container startup have been exercised in the target environment.
 
 ## Rollback
 

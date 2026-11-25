@@ -31,4 +31,15 @@ describe("rate limiter", () => {
     now = 1000;
     expect(limiter.consume("client-c").allowed).toBe(true);
   });
+
+  it("clears a bucket when reset is called", async () => {
+    const now = 0;
+    const limiter = new InMemoryRateLimiter({ limit: 1, windowMs: 1000, now: () => now });
+
+    await limiter.consume("client-d");
+    expect((await limiter.consume("client-d")).allowed).toBe(false);
+
+    await limiter.reset("client-d");
+    expect((await limiter.consume("client-d")).allowed).toBe(true);
+  });
 });

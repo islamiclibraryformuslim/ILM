@@ -10,6 +10,7 @@ export interface RateLimitResult {
 
 export interface RateLimiter {
   consume(key: string): Promise<RateLimitResult> | RateLimitResult;
+  reset(key: string): Promise<void> | void;
 }
 
 interface Bucket {
@@ -53,6 +54,10 @@ export class InMemoryRateLimiter implements RateLimiter {
       remaining: this.options.limit - existing.count,
       retryAfterSeconds: 0,
     };
+  }
+
+  reset(key: string): void {
+    this.buckets.delete(key);
   }
 }
 
@@ -112,6 +117,10 @@ export class PostgresRateLimiter implements RateLimiter {
       remaining: Number(result.remaining),
       retryAfterSeconds: Number(result.retryAfterSeconds),
     };
+  }
+
+  async reset(key: string): Promise<void> {
+    await prisma.$executeRaw`DELETE FROM "rate_limit_counters" WHERE "key" = ${key}`;
   }
 }
 

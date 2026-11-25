@@ -1,10 +1,10 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { env } from "@/lib/config/env";
-import { prisma } from "@/lib/db/prisma";
-import { verifyPassword } from "@/modules/auth/password";
+import { env, getCanonicalOrigin } from "@/lib/config/env";
 import type { Role } from "@/modules/auth/roles";
-import { loginSchema } from "@/server/validators/auth";
+import { authorizeLoginCredentials } from "@/server/security/login-protection";
+
+process.env.AUTH_URL = getCanonicalOrigin().origin;
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: env.AUTH_TRUST_HOST === "true",
@@ -34,40 +34,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
-        const parsed = loginSchema.safeParse(credentials);
-        if (!parsed.success) {
-          return null;
-        }
-
-        const user = await prisma.user.findUnique({
-          where: { email: parsed.data.email.toLowerCase() },
-          include: {
-            roles: {
-              where: {
-                revokedAt: null,
-                OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-              },
-              include: { role: true },
-            },
-          },
-        });
-
-        if (!user || !user.isActive || user.isSuspended || !user.passwordHash) {
-          return null;
-        }
-
-        const passwordMatches = await verifyPassword(parsed.data.password, user.passwordHash);
-        if (!passwordMatches) {
-          return null;
-        }
-
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name ?? user.email,
-          roles: user.roles.map((entry) => entry.role.name as Role),
-        };
+      async authorize(credentials, request) {
+        return authorizeLoginCredentials(credentials, request);
       },
     }),
   ],
