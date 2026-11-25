@@ -20,6 +20,20 @@ Database verification used a temporary embedded PostgreSQL cluster with UTF-8 en
 
 Note: `next build` updated `tsconfig.json` with the mandatory `jsx: "react-jsx"` setting and added `.next/dev/types/**/*.ts` to `include`.
 
+## Phase 1.2 checkpoint addendum (2026‑11‑25)
+The 24‑file Phase 1.2 security checkpoint `e446503` added the following implementation and test changes (verified against the committed baseline). These are **implementation-level changes**; they do not by themselves constitute end‑to‑end runtime verification of production‑grade behavior.
+
+- **`.env.example`**: updated `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`, `APP_PORT`, `DATABASE_URL`, `SHADOW_DATABASE_URL`; added `AUTH_SECRET`, `AUTH_TRUST_HOST`, `TRUST_PROXY`, `NEXT_PUBLIC_APP_URL`, `CSRF_ALLOWED_ORIGINS`, `RATE_LIMIT_BACKEND` as production values; moved `dotenv` to runtime dependencies.
+- **`Dockerfile`**: switched to `node:22-alpine`, added `NEXT_PUBLIC_APP_URL` build argument, production‑only dependency install (`npm ci --omit=dev`), runtime stage copies only `.next`, `public`, generated Prisma client, and `next.config.ts`; adds `chown -R node:node /app`, `USER node`, `STOPSIGNAL SIGTERM`, `HEALTHCHECK`, `next start`; binds ports to loopback.
+- **`docker-compose.yml`**: binds PostgreSQL and app ports to `127.0.0.1`, requires explicit `NEXT_PUBLIC_APP_URL`, `CSRF_ALLOWED_ORIGINS`, `RATE_LIMIT_BACKEND=postgres`, `TRUST_PROXY` defaults; adds `init`, `stop_grace_period`, healthcheck.
+- **`docs/deployment/deployment-guide.md`**: documents complete env requirements, build‑time vs runtime canonical URL, separation of migrations and startup, no production seeding, loopback ports, liveness‑only healthchecks, and proxy trust responsibilities.
+- **`package.json`/`package-lock.json`**: moved `dotenv` from dev to runtime dependencies.
+- **`src/lib/config/env.ts`**: strict origin parsing, canonical origin helper, deduplicated CSRF origins, and stronger production fail‑fast checks.
+- **`src/server/security/same-origin.ts`, `client-key.ts`, `rate-limit.ts`, `login-protection.ts`**: implemented rightmost‑valid‑IP, origin/host checks, and rate‑limit reset.
+- **New/updated tests**: `tests/security/same-origin.test.ts`, `tests/security/login-source-key.test.ts`, `tests/unit/environment.test.ts`, `tests/unit/docker-config.test.ts`, `tests/unit/rate-limit.test.ts`.
+
+These additions are dated 2026‑11‑25 and are scoped to the approved 24‑file Phase 1.2 Class A set; no visual, brand, product, or generated‑asset files were modified. They should not be interpreted as providing full production‑grade verification beyond the original implementation‑report scope.
+
 Visual design implementation details are recorded in `docs/design/visual-implementation-report.md`.
 
 ## Fully implemented
