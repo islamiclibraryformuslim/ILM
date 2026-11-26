@@ -9,6 +9,7 @@ const publicPaths = [
   "/hadith",
   "/teachings",
   "/daily-life",
+  "/categories",
   "/dua",
   "/concepts",
   "/myth-vs-fact",

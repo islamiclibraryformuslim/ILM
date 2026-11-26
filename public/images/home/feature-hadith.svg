@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-labelledby="title">
+  <title id="title">A stack of elegant Islamic books with gold details</title>
+  <defs>
+    <linearGradient id="cover-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b5d49" />
+      <stop offset="0.55" stop-color="#075b46" />
+      <stop offset="1" stop-color="#043b2e" />
+    </linearGradient>
+    <linearGradient id="cover-mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#123c32" />
+      <stop offset="0.5" stop-color="#1d5b49" />
+      <stop offset="1" stop-color="#0a2e26" />
+    </linearGradient>
+    <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9e7" />
+      <stop offset="1" stop-color="#d8bd85" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e6a8" />
+      <stop offset="0.5" stop-color="#c6a45a" />
+      <stop offset="1" stop-color="#7a5b1f" />
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#23140a" flood-opacity="0.34" />
+    </filter>
+  </defs>
+  <ellipse cx="200" cy="232" rx="130" ry="20" fill="#1d140b" opacity="0.2" />
+  <g filter="url(#shadow)">
+    <g transform="translate(6 22) rotate(-4 200 160)">
+      <rect x="96" y="176" width="208" height="48" rx="9" fill="url(#cover-mid)" stroke="#c6a45a" stroke-width="3" />
+      <rect x="108" y="186" width="184" height="10" rx="5" fill="url(#pages)" opacity="0.9" />
+      <path d="M126 201h148M126 211h104" stroke="#c6a45a" stroke-width="2" opacity="0.7" />
+    </g>
+    <g transform="translate(-4 8) rotate(3 200 150)">
+      <rect x="100" y="130" width="200" height="50" rx="9" fill="url(#cover-top)" stroke="#c6a45a" stroke-width="3" />
+      <rect x="112" y="140" width="176" height="10" rx="5" fill="url(#pages)" opacity="0.9" />
+      <path d="M126 156h148M126 167h110" stroke="#c6a45a" stroke-width="2" opacity="0.7" />
+    </g>
+    <g transform="rotate(-2 200 120)">
+      <rect x="110" y="84" width="180" height="50" rx="9" fill="url(#cover-top)" stroke="#c6a45a" stroke-width="3" />
+      <rect x="122" y="94" width="156" height="10" rx="5" fill="url(#pages)" opacity="0.9" />
+      <path d="M136 110h128M136 121h94" stroke="#c6a45a" stroke-width="2" opacity="0.7" />
+      <rect x="156" y="74" width="88" height="18" rx="5" fill="url(#gold)" stroke="#7a5b1f" stroke-width="2" />
+      <path d="M176 83h48" stroke="#7a5b1f" stroke-width="2" opacity="0.7" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="none" role="presentation">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e7c8" />
+      <stop offset="0.5" stop-color="#f0c98f" />
+      <stop offset="1" stop-color="#d39a62" />
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d8069" />
+      <stop offset="1" stop-color="#536353" />
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b58c62" />
+      <stop offset="1" stop-color="#6e6048" />
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123c32" />
+      <stop offset="1" stop-color="#075b46" />
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff4c9" stop-opacity="0.95" />
+      <stop offset="0.55" stop-color="#ffe4a0" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#ffe4a0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="420" fill="url(#sky)" />
+  <circle cx="1110" cy="142" r="160" fill="url(#sun)" />
+  <path d="M0 270 180 194 330 250 500 172 660 236 810 180 980 256 1150 188 1310 246 1470 180 1600 250V420H0Z" fill="url(#far)" opacity="0.8" />
+  <path d="M0 320 170 252 330 306 520 232 700 304 890 250 1080 316 1270 258 1460 304 1600 272V420H0Z" fill="url(#mid)" opacity="0.85" />
+  <g fill="#3e4b41" stroke="#c6a45a" stroke-width="2" opacity="0.9">
+    <path d="M54 420V334h130v86Z" />
+    <path d="M80 334c0-42 78-42 78 0Z" />
+    <rect x="113" y="272" width="12" height="62" />
+    <circle cx="119" cy="264" r="9" />
+    <path d="M222 420v-62h72v62Z" />
+    <path d="M238 358c0-26 40-26 40 0Z" />
+    <rect x="254" y="322" width="8" height="36" />
+    <path d="M340 420v-44h48v44Z" />
+    <path d="M352 376c0-18 24-18 24 0Z" />
+  </g>
+  <g fill="#4b574a" stroke="#c6a45a" stroke-width="2" opacity="0.75">
+    <path d="M1188 420v-72h118v72Z" />
+    <path d="M1212 348c0-34 70-34 70 0Z" />
+    <rect x="1243" y="288" width="10" height="60" />
+    <circle cx="1248" cy="281" r="8" />
+    <path d="M1324 420v-50h64v50Z" />
+    <path d="M1338 370c0-22 36-22 36 0Z" />
+  </g>
+  <path d="M0 376c260-46 510-38 740 0 230 38 510-30 860 0v44H0Z" fill="url(#near)" />
+  <g fill="none" stroke="#c6a45a" stroke-width="2" opacity="0.16">
+    <path d="M0 396h1600M0 414h1600" />
+    <path d="M120 376 180 420M320 376 380 420M520 376 580 420M720 376 780 420M920 376 980 420M1120 376 1180 420M1320 376 1380 420M1520 376 1580 420" />
+  </g>
+</svg>

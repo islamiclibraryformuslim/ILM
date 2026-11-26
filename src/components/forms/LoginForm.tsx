@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { FormField, FormMessage } from "@/components/ui/FormField";
 
 export function LoginForm() {
   const router = useRouter();
@@ -36,38 +37,28 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-300" noValidate>
-      <div>
-        <label htmlFor="email" className="text-body-4 text-brand-forest">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="interactive mt-100 w-full rounded-lg border border-brand-line bg-brand-ivory px-100 py-100 text-body-6 hover:border-brand-primary focus:border-brand-primary"
-        />
-      </div>
-      <div>
-        <label htmlFor="password" className="text-body-4 text-brand-forest">Password</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          minLength={8}
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className="interactive mt-100 w-full rounded-lg border border-brand-line bg-brand-ivory px-100 py-100 text-body-6 hover:border-brand-primary focus:border-brand-primary"
-        />
-      </div>
-      {error ? (
-        <p role="alert" className="rounded-lg border border-state-error bg-state-error-surface px-100 py-100 text-body-6 text-state-error">
-          {error}
-        </p>
-      ) : null}
+      <FormField
+        id="email"
+        label="Email"
+        name="email"
+        type="email"
+        required
+        autoComplete="email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
+      <FormField
+        id="password"
+        label="Password"
+        name="password"
+        type="password"
+        required
+        minLength={8}
+        autoComplete="current-password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+      {error ? <FormMessage>{error}</FormMessage> : null}
       <Button type="submit" disabled={isLoading} loading={isLoading} className="w-full">
         {isLoading ? "Signing in" : "Sign in"}
       </Button>

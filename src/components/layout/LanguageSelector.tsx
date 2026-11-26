@@ -10,7 +10,7 @@ import {
   LOCALES,
 } from "@/lib/i18n/locales";
 
-export function LanguageSelector() {
+export function LanguageSelector({ tone = "light" }: { tone?: "light" | "dark" }) {
   const router = useRouter();
   const locale = useSyncExternalStore(subscribeToLocale, getClientLocale, getServerLocale);
 
@@ -25,7 +25,11 @@ export function LanguageSelector() {
           window.dispatchEvent(new CustomEvent<string>("langchange", { detail: nextLocale }));
           router.replace(`${window.location.pathname}?lang=${nextLocale}`);
         }}
-        className="interactive rounded-md border border-brand-line bg-brand-surface px-100 py-75 text-button-sm text-brand-forest hover:border-brand-primary"
+        className={`interactive rounded-md border px-100 py-75 text-button-sm ${
+          tone === "dark"
+            ? "border-brand-gold/40 bg-brand-forest text-brand-surface hover:border-brand-gold"
+            : "border-brand-line bg-brand-surface text-brand-forest hover:border-brand-primary"
+        }`}
       >
         {LOCALES.map((option) => (
           <option key={option.code} value={option.code}>

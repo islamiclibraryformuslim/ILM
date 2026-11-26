@@ -1,31 +1,35 @@
 import Link from "next/link";
+import { ModuleIcon } from "@/components/product/ModuleIcon";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contentModules } from "@/modules/navigation/catalog";
 
 export function ModuleGrid({ headingId = "all-modules-heading" }: { headingId?: string }) {
   return (
-    <section aria-label="All modules — Continue learning" className="py-600">
-      <div className="mx-auto w-full max-w-content px-200 sm:px-300 lg:px-400">
-        <div className="mb-400 flex flex-col gap-200 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-prose">
-            <p className="mb-100 text-caption-3 uppercase text-brand-gold">All modules</p>
-            <h2 id={headingId} className="text-heading-4 text-brand-forest sm:text-heading-3">
-              Continue learning
-            </h2>
-            <p className="mt-200 text-body-3 text-brand-muted">
-              Every area of the library is available from this section.
-            </p>
-          </div>
-          <ActionLink href="/search" variant="secondary" size="sm">
-            Search the library
-          </ActionLink>
-        </div>
-        <ul className="grid gap-200 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby={headingId} className="border-t border-brand-line bg-brand-surface py-700 lg:py-800">
+      <Container>
+        <SectionHeading
+          id={headingId}
+          eyebrow="All modules"
+          title="Continue learning"
+          description="Every area of the library is available here, with Categories providing a purpose-led overview."
+          action={
+            <div className="flex flex-wrap gap-100">
+              <ActionLink href="/categories" variant="secondary" size="sm">Browse categories</ActionLink>
+              <ActionLink href="/search" variant="primary" size="sm">Search the library</ActionLink>
+            </div>
+          }
+        />
+        <ul className="grid gap-200 sm:grid-cols-2 xl:grid-cols-4">
           {contentModules.map((module) => (
             <li key={module.slug}>
-              <Card className="h-full">
-                <p className="text-caption-3 uppercase text-brand-gold">{module.eyebrow}</p>
+              <Card className="h-full transition-shadow hover:shadow-floating">
+                <div className="flex items-center gap-100">
+                  <ModuleIcon slug={module.slug} className="h-300 w-300 shrink-0 text-brand-primary" />
+                  <p className="text-caption-3 uppercase tracking-[0.14em] text-brand-gold-accessible">{module.eyebrow}</p>
+                </div>
                 <h3 className="mt-100 text-heading-6 text-brand-forest">{module.shortTitle}</h3>
                 <p className="mt-100 text-body-6 text-brand-muted">{module.description}</p>
                 <div className="mt-200">
@@ -37,7 +41,7 @@ export function ModuleGrid({ headingId = "all-modules-heading" }: { headingId?: 
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

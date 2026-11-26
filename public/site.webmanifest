@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Noor-e-Islam",
+  "short_name": "Noor",
+  "description": "A reference driven Islamic knowledge library built for clarity and long term learning.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6ef",
+  "theme_color": "#075b46",
+  "icons": [
+    {
+      "src": "/brand/icons/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icons/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -4,12 +4,16 @@
   --color-brand-primary: #075b46;
   --color-brand-primary-dark: #054436;
   --color-brand-forest: #123c32;
+  --color-brand-emerald: #075b46;
   --color-brand-gold: #c6a45a;
+  --color-brand-gold-accessible: #7a5b1f;
   --color-brand-ivory: #f8f6ef;
+  --color-brand-mauve: #f2e8f0;
   --color-brand-charcoal: #242923;
   --color-brand-muted: #5f675f;
-  --color-brand-line: #ded9cb;
   --color-brand-surface: #ffffff;
+  --color-brand-surface-dark: #f8f4f0;
+  --color-brand-line: #ded9cb;
   --color-brand-heading-end: #676e67;
   --color-state-hover: #e9f2ee;
   --color-state-active: #dae9e3;
@@ -202,8 +206,13 @@
   }
 
   :focus-visible {
-    outline: var(--spacing-25) solid var(--color-brand-gold);
+    outline: var(--spacing-25) solid var(--color-brand-gold-accessible);
     outline-offset: var(--spacing-25);
+  }
+
+  [data-brand-surface="dark"] :focus-visible,
+  [data-brand-surface="dark"]:focus-visible {
+    outline-color: var(--color-brand-gold);
   }
 
   ::selection {
@@ -221,10 +230,68 @@
     text-wrap: pretty;
   }
 
+  .arch-panel {
+    border-start-start-radius: 9999px;
+    border-start-end-radius: 9999px;
+    border-end-start-radius: var(--radius-xl);
+    border-end-end-radius: var(--radius-xl);
+  }
+
+  .architecture-rule {
+    background-color: var(--color-brand-gold-accessible);
+    opacity: 0.32;
+  }
+
   .hero-heading-text {
     background-image: linear-gradient(90deg, var(--color-brand-charcoal), var(--color-brand-heading-end));
     background-clip: text;
     color: transparent;
+  }
+
+  .reading-copy > p,
+  .reading-copy li {
+    color: var(--color-brand-muted);
+    font-size: var(--text-body-3);
+    line-height: 1.8;
+  }
+
+  .reading-copy > p + p {
+    margin-top: var(--spacing-300);
+  }
+
+  .reading-copy h2 {
+    margin-top: var(--spacing-600);
+    color: var(--color-brand-forest);
+    font-size: var(--text-heading-5);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .reading-copy h2:first-child {
+    margin-top: 0;
+  }
+
+  .reading-copy ul {
+    display: grid;
+    gap: var(--spacing-100);
+    margin-top: var(--spacing-200);
+    padding-inline-start: var(--spacing-300);
+    list-style: disc;
+  }
+
+  .reading-copy li::marker {
+    color: var(--color-brand-gold-accessible);
+  }
+
+  .reading-copy a {
+    color: var(--color-brand-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .reading-copy a:hover {
+    color: var(--color-brand-primary-dark);
   }
 
   .arabic-text {

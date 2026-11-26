@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" preserveAspectRatio="none" role="presentation">
+  <path d="M0 220V122C260 22 540 0 800 0s540 22 800 122v98Z" fill="#f8f6ef" />
+  <path d="M0 122C260 22 540 0 800 0s540 22 800 122" fill="none" stroke="#c6a45a" stroke-width="5" />
+  <path d="M0 145C260 45 540 23 800 23s540 22 800 122" fill="none" stroke="#c6a45a" stroke-width="2" opacity="0.55" />
+</svg>

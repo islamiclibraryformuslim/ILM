@@ -12,7 +12,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <h1 className="text-heading-5 text-brand-forest">Welcome back</h1>
+      <p className="text-caption-3 uppercase tracking-[0.18em] text-brand-gold-accessible">Account access</p>
+      <h1 className="mt-100 text-heading-5 text-brand-forest">Welcome back</h1>
       <p className="mt-100 text-body-6 text-brand-muted">Sign in to manage bookmarks, reading lists and preferences.</p>
       {params.registered ? (
         <p className="mt-200 rounded-lg border border-brand-primary bg-state-hover px-100 py-100 text-body-6 text-brand-primary-dark" role="status">

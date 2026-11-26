@@ -11,11 +11,11 @@ interface ActionLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-primary text-brand-surface hover:bg-brand-primary-dark",
-  secondary: "border border-brand-line bg-brand-surface text-brand-forest hover:border-brand-primary hover:bg-state-hover",
-  ghost: "text-brand-primary hover:bg-state-hover",
-  gold: "bg-brand-gold text-brand-surface hover:bg-brand-primary",
-  onDark: "border border-brand-surface/30 bg-transparent text-brand-surface hover:bg-brand-surface/10",
+  primary: "bg-brand-primary text-brand-surface shadow-card hover:bg-brand-primary-dark hover:shadow-floating",
+  secondary: "border border-brand-line bg-brand-surface text-brand-forest shadow-card hover:border-brand-primary hover:bg-state-hover hover:shadow-floating",
+  ghost: "text-brand-primary shadow-none hover:bg-state-hover",
+  gold: "bg-brand-gold text-brand-forest shadow-card hover:bg-brand-ivory hover:shadow-floating",
+  onDark: "border border-brand-surface/30 bg-transparent text-brand-surface shadow-none hover:bg-brand-surface/10",
 };
 
 const sizes: Record<"sm" | "md" | "lg", string> = {

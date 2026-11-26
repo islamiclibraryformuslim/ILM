@@ -1,357 +1,185 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { DemoNotice } from "@/components/content/DemoNotice";
-import { FaqSection } from "@/components/content/FaqSection";
-import { TaglineReveal } from "@/components/motion/TaglineReveal";
-import { Reveal } from "@/components/motion/Reveal";
-import { SearchBox } from "@/components/search/SearchBox";
+import { HomeFeatureCard } from "@/components/home/HomeFeatureCard";
+import { HomeIcon } from "@/components/home/HomeIcon";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
-  title: "Authentic Islamic Knowledge",
-  description:
-    "Discover a structured Islamic knowledge library for the Quran, Hadith, Dua, fundamentals, daily guidance and Prophetic teachings.",
-};
+const features = [
+  {
+    title: "The Holy Quran",
+    description: "Read, listen and reflect with clear translations and verse by verse study.",
+    href: "/quran",
+    image: "/images/home/feature-quran.svg",
+    tone: "dark" as const,
+  },
+  {
+    title: "Hadith & Sunnah",
+    description: "Authenticated narrations with context, grading and source references.",
+    href: "/hadith",
+    image: "/images/home/feature-hadith.svg",
+    tone: "light" as const,
+  },
+  {
+    title: "Prayer & Worship",
+    description: "Prayer times, guidance and everyday acts of worship in one place.",
+    href: "/daily-life",
+    image: "/images/home/feature-prayer.svg",
+    tone: "dark" as const,
+  },
+  {
+    title: "Duas & Supplications",
+    description: "Find the right words for every moment, with meaning and reference.",
+    href: "/dua",
+    image: "/images/home/feature-duas.svg",
+    tone: "light" as const,
+  },
+  {
+    title: "Hajj & Umrah",
+    description: "Step by step guidance for the journey of a lifetime.",
+    href: "/teachings",
+    image: "/images/home/feature-hajj.svg",
+    tone: "dark" as const,
+  },
+];
 
-const languages = ["Arabic", "English", "Hindi", "Urdu", "Roman Urdu"];
-const fundamentals = ["Tawheed", "Iman", "Islam", "Ihsan", "Salah", "Zakat", "Sawm", "Hajj", "Halal and Haram"];
-const dailyTopics = ["Family life", "Business ethics", "Cleanliness", "Personal conduct"];
-const prophetGroups = ["Adam and Nuh", "Ibrahim and Musa", "Isa and Muhammad"];
-const principles = [
-  {
-    title: "Source first",
-    body: "Every published item is designed to carry a source, reference, license and reviewer record.",
-  },
-  {
-    title: "Clear by design",
-    body: "Canonical text, translation, transliteration and explanation remain separate and easy to compare.",
-  },
-  {
-    title: "Built for every reader",
-    body: "Navigation, language handling and accessible layout support learners across devices and scripts.",
-  },
+const quickLinks = [
+  { label: "Explore Quran", href: "/quran" },
+  { label: "Browse Hadith", href: "/hadith" },
+  { label: "Prayer times", href: "/daily-life" },
+  { label: "Duas", href: "/dua" },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section aria-labelledby="hero-heading" className="border-b border-brand-line bg-brand-ivory">
-        <Container className="py-700 lg:py-800">
-          <div className="grid items-center gap-600 lg:grid-cols-2">
-            <Reveal>
-              <Badge tone="green">Knowledge library foundation</Badge>
-              <h1 id="hero-heading" className="hero-heading-text text-balance mt-300 max-w-prose text-heading-3 sm:text-heading-2 lg:text-heading-1">
-                Discover reliable Islamic knowledge
-              </h1>
-              <p className="text-balance mt-300 max-w-prose text-title-2 text-brand-muted">
-                Explore the Quran, Hadith, Dua and Islamic teachings through a clear, sourced and reference aware learning experience.
-              </p>
-              <div className="mt-400 flex flex-wrap items-center gap-200">
-                <ActionLink href="/quran" variant="primary" size="lg">
-                  Explore the Quran
-                </ActionLink>
-                <Link href="#all-modules-heading" className="interactive px-100 py-75 text-button-sm text-brand-primary hover:bg-state-hover">
-                  Browse all modules
-                </Link>
-              </div>
-              <p className="mt-300 text-caption-2 text-brand-muted">
-                Every published item must pass source, reference, license and review checks.
-              </p>
-              <div className="mt-500 max-w-prose">
-                <SearchBox />
-              </div>
-            </Reveal>
+      <section className="relative isolate min-h-[820px] overflow-hidden bg-brand-forest pb-800 pt-900 text-brand-surface lg:min-h-[860px] lg:pb-[128px] lg:pt-[152px]" data-brand-surface="dark">
+        <img
+          src="/images/home/hero-pattern.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+        />
+        <div className="pointer-events-none absolute -left-40 top-60 h-[420px] w-[420px] rounded-full bg-brand-gold/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 bottom-20 h-[520px] w-[520px] rounded-full bg-brand-primary/40 blur-3xl" />
 
-            <Reveal>
-              <Card className="bg-brand-forest text-brand-surface">
-                <p className="text-caption-3 uppercase text-brand-gold">Source first workflow</p>
-                <h2 className="mt-200 text-heading-5">Evidence before publication</h2>
-                <ul className="mt-300 grid gap-200">
-                  <li className="rounded-lg border border-brand-surface/20 bg-brand-surface/5 px-200 py-100 text-body-6">
-                    Canonical source record
-                  </li>
-                  <li className="rounded-lg border border-brand-surface/20 bg-brand-surface/5 px-200 py-100 text-body-6">
-                    Translation provenance
-                  </li>
-                  <li className="rounded-lg border border-brand-surface/20 bg-brand-surface/5 px-200 py-100 text-body-6">
-                    Qualified reviewer approval
-                  </li>
-                  <li className="rounded-lg border border-brand-surface/20 bg-brand-surface/5 px-200 py-100 text-body-6">
-                    Versioned publication record
-                  </li>
-                </ul>
-                <p className="mt-300 text-caption-2 text-brand-surface/70">
-                  Demonstration build. No religious text is presented as verified content.
-                </p>
-              </Card>
-            </Reveal>
+        <Container className="relative">
+          <div className="grid items-center gap-700 lg:grid-cols-[1.08fr_0.92fr] lg:gap-800">
+            <div className="max-w-[660px]">
+              <p className="inline-flex items-center gap-100 rounded-full border border-brand-gold/40 bg-brand-gold/10 px-200 py-75 text-caption-3 uppercase tracking-[0.22em] text-brand-gold backdrop-blur">
+                <span aria-hidden="true" className="h-50 w-50 rounded-full bg-brand-gold" />
+                A timeless source, thoughtfully presented
+              </p>
+
+              <h1 className="mt-300 text-balance text-[clamp(3rem,7vw,5.25rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-brand-surface">
+                Knowledge that
+                <span className="mt-50 block text-brand-gold">illuminates life.</span>
+              </h1>
+
+              <p className="mt-300 max-w-[560px] text-body-2 text-brand-surface/75 sm:text-body-3 sm:text-lg">
+                Explore the Quran, authentic Hadith and the beauty of Islamic practice in a calm, considered
+                space built for clarity and lasting understanding.
+              </p>
+
+              <div className="mt-500 flex flex-col gap-200 sm:flex-row">
+                <ActionLink href="/quran" variant="gold" size="lg" className="px-300 py-100">
+                  Start learning
+                  <HomeIcon name="arrow" className="h-200 w-200" />
+                </ActionLink>
+                <ActionLink href="#explore" variant="onDark" size="lg" className="px-300 py-100">
+                  Explore the library
+                </ActionLink>
+              </div>
+
+              <div className="mt-600 grid max-w-[560px] grid-cols-2 gap-x-400 gap-y-100 border-t border-brand-surface/15 pt-300">
+                {quickLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="group inline-flex items-center justify-between gap-200 border-b border-brand-surface/20 pb-75 text-body-6 text-brand-surface/80 transition-colors duration-300 ease-brand hover:border-brand-gold hover:text-brand-gold"
+                  >
+                    <span>{link.label}</span>
+                    <HomeIcon name="arrow" className="h-300 w-300 transition-transform duration-300 ease-brand motion-safe:group-hover:translate-x-50" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <figure className="relative mx-auto w-full max-w-[460px] lg:max-w-[520px]">
+              <div className="arch-panel relative aspect-[4/5] overflow-hidden border border-brand-gold/40 bg-brand-primary shadow-floating">
+                <img
+                  src="/images/home/hero-makkah.svg"
+                  alt="Illustration of the Kaaba inside Masjid al-Haram in Makkah"
+                  width={600}
+                  height={750}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-200 rounded-[inherit] border border-brand-gold/25" />
+              </div>
+              <p className="absolute right-200 top-200 hidden items-center gap-75 rounded-full border border-brand-gold/30 bg-brand-forest/70 px-200 py-50 text-caption-4 uppercase tracking-[0.16em] text-brand-gold backdrop-blur sm:inline-flex">
+                <span aria-hidden="true" className="h-50 w-50 rounded-full bg-brand-gold" />
+                21.4225° N, 39.8262° E
+              </p>
+              <figcaption className="absolute -bottom-100 left-1/2 w-[88%] -translate-x-1/2 rounded-2xl border border-brand-gold/30 bg-brand-ivory p-200 text-brand-forest shadow-floating">
+                <p className="text-caption-3 uppercase tracking-[0.18em] text-brand-gold-accessible">Makkah al-Mukarramah</p>
+                <p className="mt-50 text-heading-6">Al-Masjid al-Haram</p>
+                <p className="mt-50 text-caption-4 text-brand-muted">The house of Allah and the direction of every prayer.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </Container>
+
+        <img
+          src="/images/home/hero-transition.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[72px] w-full sm:h-[110px]"
+        />
+      </section>
+
+      <section id="explore" aria-labelledby="explore-heading" className="relative scroll-mt-900 overflow-hidden bg-brand-ivory py-800 lg:py-900">
+        <Container>
+          <div className="mx-auto max-w-[760px] text-center">
+            <p className="text-caption-3 uppercase tracking-[0.22em] text-brand-gold-accessible">Explore the library</p>
+            <h2 id="explore-heading" className="mt-200 text-balance text-heading-2 text-brand-forest sm:text-heading-1">
+              A quieter way to learn.
+            </h2>
+            <img
+              src="/images/home/divider-mosque.svg"
+              alt=""
+              aria-hidden="true"
+              className="mx-auto mt-200 h-[52px] w-[220px]"
+            />
+            <p className="mx-auto mt-200 max-w-[620px] text-body-3 text-brand-muted">
+              Clear, authentic and beautifully organized. Move from curiosity to understanding with sources you can trust.
+            </p>
+          </div>
+
+          <div className="mt-700 grid gap-300 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-200">
+            {features.map((feature) => (
+              <HomeFeatureCard
+                key={feature.title}
+                title={feature.title}
+                description={feature.description}
+                href={feature.href}
+                image={feature.image}
+                tone={feature.tone}
+              />
+            ))}
           </div>
         </Container>
       </section>
 
-      <section id="quran" aria-label="Quran exploration" className="bg-brand-surface py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Quran exploration"
-              title="Begin with the primary source"
-              description="A structured reading experience is planned around immutable Arabic text, separate licensed translations and clear reference records."
-              action={<ActionLink href="/quran" variant="secondary" size="sm">Open Quran module</ActionLink>}
-            />
-            <div className="grid gap-300 lg:grid-cols-2">
-              <Card>
-                <p className="text-caption-3 uppercase text-brand-gold">Planned reading experience</p>
-                <h3 className="mt-200 text-heading-5 text-brand-forest">Surah and Ayah navigation</h3>
-                <p className="mt-200 text-body-3 text-brand-muted">
-                  Each Ayah will carry canonical Arabic text, separate translations, transliteration where available, references and review status.
-                </p>
-                <ul className="mt-300 flex flex-wrap gap-100">
-                  {languages.map((language) => <li key={language}><Badge>{language}</Badge></li>)}
-                </ul>
-              </Card>
-              <Card className="bg-brand-ivory">
-                <p className="text-caption-3 uppercase text-brand-gold">Integrity rule</p>
-                <p className="mt-200 text-heading-6 text-brand-forest">
-                  Canonical Quran text is immutable through ordinary editorial operations.
-                </p>
-                <p className="mt-200 text-body-6 text-brand-muted">
-                  Translations and explanations are stored separately with provenance.
-                </p>
-              </Card>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="hadith" aria-label="Hadith library" className="border-y border-brand-line bg-brand-ivory py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Hadith library"
-              title="Narrations with traceable evidence"
-              description="The model keeps collection, book, chapter, narrator and grading details together so a narration is never reduced to an isolated line."
-              action={<ActionLink href="/hadith" variant="secondary" size="sm">Open Hadith module</ActionLink>}
-            />
-            <ul className="grid gap-200 md:grid-cols-3">
-              {["Collection and book navigation", "Grading source and edition", "Narrator and explanation fields"].map((title, index) => (
-                <li key={title}>
-                  <Card className="h-full">
-                    <p className="text-caption-3 text-brand-gold">0{index + 1}</p>
-                    <h3 className="mt-200 text-title-2 text-brand-forest">{title}</h3>
-                    <p className="mt-100 text-body-6 text-brand-muted">
-                      Structure is in place. Verified content is added only after source approval.
-                    </p>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="dua" aria-label="Daily Dua" className="bg-brand-surface py-600">
-        <Container>
-          <Reveal>
-            <div className="grid items-start gap-500 lg:grid-cols-2">
-              <div>
-                <SectionHeading
-                  eyebrow="Daily Dua"
-                  title="A respectful Dua library"
-                  description="Arabic text, transliteration, translation, meaning, occasion and reference remain separate so nothing is shown without provenance."
-                />
-                <div className="mt-300 flex flex-wrap gap-200">
-                  <ActionLink href="/dua" variant="secondary" size="sm">Open Dua module</ActionLink>
-                  <DemoNotice compact />
-                </div>
-              </div>
-              <Card className="bg-brand-ivory">
-                <p className="text-caption-3 uppercase text-brand-gold">Display model</p>
-                <dl className="mt-300 grid gap-200">
-                  <div className="rounded-lg border border-brand-line bg-brand-surface px-200 py-100">
-                    <dt className="text-title-4 text-brand-forest">Arabic</dt>
-                    <dd className="mt-50 text-body-6 text-brand-muted">Canonical source field</dd>
-                  </div>
-                  <div className="rounded-lg border border-brand-line bg-brand-surface px-200 py-100">
-                    <dt className="text-title-4 text-brand-forest">Transliteration</dt>
-                    <dd className="mt-50 text-body-6 text-brand-muted">Rendering layer</dd>
-                  </div>
-                  <div className="rounded-lg border border-brand-line bg-brand-surface px-200 py-100">
-                    <dt className="text-title-4 text-brand-forest">Translation</dt>
-                    <dd className="mt-50 text-body-6 text-brand-muted">Licensed and reviewed</dd>
-                  </div>
-                  <div className="rounded-lg border border-brand-line bg-brand-surface px-200 py-100">
-                    <dt className="text-title-4 text-brand-forest">Reference</dt>
-                    <dd className="mt-50 text-body-6 text-brand-muted">Required before publication</dd>
-                  </div>
-                </dl>
-              </Card>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="fundamentals" aria-label="Islamic fundamentals" className="border-y border-brand-line bg-brand-ivory py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Islamic fundamentals"
-              title="Learn the essentials step by step"
-              description="Foundational topics are organized for new learners while preserving the distinction between Quranic text, Hadith, scholarly interpretation and editorial explanation."
-              action={<ActionLink href="/concepts" variant="secondary" size="sm">Study concepts</ActionLink>}
-            />
-            <ul className="grid gap-100 sm:grid-cols-2 lg:grid-cols-3">
-              {fundamentals.map((topic) => (
-                <li key={topic}>
-                  <Link href="/concepts" className="interactive block rounded-lg border border-brand-line bg-brand-surface px-200 py-100 text-body-5 text-brand-forest hover:border-brand-primary hover:bg-state-hover">
-                    {topic}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="teachings" aria-label="Prophet teachings" className="bg-brand-surface py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Prophet's teachings"
-              title="Teachings rooted in Sunnah"
-              description="Character, mercy, honesty, justice, family life and social responsibility will be presented with supporting Quranic and authentic Hadith references."
-              action={<ActionLink href="/teachings" variant="secondary" size="sm">Explore teachings</ActionLink>}
-            />
-            <div className="grid gap-200 lg:grid-cols-2">
-              <Card>
-                <h3 className="text-heading-6 text-brand-forest">Character and manners</h3>
-                <p className="mt-200 text-body-3 text-brand-muted">
-                  A structured area for Sunnah, mercy, honesty, justice and conduct with clear evidence separation.
-                </p>
-              </Card>
-              <Card>
-                <h3 className="text-heading-6 text-brand-forest">Family and society</h3>
-                <p className="mt-200 text-body-3 text-brand-muted">
-                  Rights, responsibilities, neighbour relations and community conduct organized for practical study.
-                </p>
-              </Card>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="daily-life" aria-label="Daily life guidance" className="border-y border-brand-line bg-brand-ivory py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Daily life guidance"
-              title="Islam in everyday conduct"
-              description="Family life, business ethics, cleanliness, eating, sleeping and time management will be organized into readable practical guidance."
-              action={<ActionLink href="/daily-life" variant="secondary" size="sm">Open daily life</ActionLink>}
-            />
-            <ul className="grid gap-200 sm:grid-cols-2 lg:grid-cols-4">
-              {dailyTopics.map((topic) => (
-                <li key={topic}>
-                  <Card className="h-full">
-                    <h3 className="text-title-2 text-brand-forest">{topic}</h3>
-                    <p className="mt-100 text-body-6 text-brand-muted">Planned guidance section</p>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="myth-vs-fact" aria-label="Myth versus fact" className="bg-brand-surface py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Myth vs Fact"
-              title="Clarify questions with evidence"
-              description="Established facts, scholarly differences and matters that need further investigation are presented as distinct categories."
-              action={<ActionLink href="/myth-vs-fact" variant="secondary" size="sm">Browse clarifications</ActionLink>}
-            />
-            <Card className="bg-brand-ivory">
-              <p className="text-title-3 text-brand-forest">Editorial rule</p>
-              <p className="mt-100 text-body-3 text-brand-muted">
-                Disputed matters are never presented as universally agreed. Scholarly context is shown where relevant.
-              </p>
-            </Card>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="prophets" aria-label="Stories of Prophets" className="border-y border-brand-line bg-brand-ivory py-600">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Stories of Prophets"
-              title="Narratives grounded in evidence"
-              description="Prophet stories distinguish Quranic evidence, reliable Hadith and later historical narratives. Unverified details are not presented as established fact."
-              action={<ActionLink href="/prophets" variant="secondary" size="sm">Explore stories</ActionLink>}
-            />
-            <ul className="grid gap-200 lg:grid-cols-3">
-              {prophetGroups.map((group) => (
-                <li key={group}>
-                  <Card className="h-full">
-                    <h3 className="text-title-2 text-brand-forest">{group}</h3>
-                    <p className="mt-100 text-body-6 text-brand-muted">
-                      Structured with introduction, Quranic references, authentic Hadith where applicable and key lessons.
-                    </p>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section aria-labelledby="tagline-heading" className="bg-brand-surface py-800">
-        <Container>
-          <Reveal>
-            <p id="tagline-heading" className="mb-300 text-caption-3 uppercase text-brand-gold">Our standard</p>
-            <TaglineReveal text="Learn with evidence. Understand with clarity." />
-            <p className="mt-300 text-body-3 text-brand-muted">
-              Knowledge is most useful when its source, meaning and limits are clear.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="about" aria-labelledby="about-heading" className="bg-brand-forest py-700 text-brand-surface">
-        <Container>
-          <Reveal>
-            <div className="grid gap-500 lg:grid-cols-2">
-              <div>
-                <p className="text-caption-3 uppercase text-brand-gold">About Noor-e-Islam</p>
-                <h2 id="about-heading" className="text-balance mt-200 max-w-prose text-heading-4 sm:text-heading-3">
-                  A dependable Islamic knowledge library for life
-                </h2>
-                <p className="mt-300 max-w-prose text-body-3 text-brand-surface/75">
-                  This foundation build establishes the architecture, design system, governance model and navigation required for a long term educational ecosystem.
-                </p>
-                <div className="mt-400">
-                  <ActionLink href="/quran" variant="gold" size="md">Explore the Quran</ActionLink>
-                </div>
-              </div>
-              <ul className="grid gap-200">
-                {principles.map((principle) => (
-                  <li key={principle.title} className="rounded-lg border border-brand-surface/20 bg-brand-surface/5 px-300 py-200">
-                    <p className="text-title-3">{principle.title}</p>
-                    <p className="mt-100 text-body-6 text-brand-surface/70">{principle.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <FaqSection />
+      <div aria-hidden="true" className="relative h-[220px] overflow-hidden sm:h-[280px] lg:h-[340px]">
+        <img
+          src="/images/home/landscape-mosques.svg"
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-brand-forest/10" />
+        <div className="absolute inset-x-0 top-0 h-25 bg-brand-gold/60" />
+      </div>
     </>
   );
 }

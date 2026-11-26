@@ -15,19 +15,37 @@ export const metadata: Metadata = {
   description:
     "Explore a structured Islamic knowledge library for the Quran, Hadith, Dua, fundamentals, and daily guidance.",
   applicationName: "Noor-e-Islam",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/brand/icons/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/brand/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/brand/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/icons/favicon-48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [{ url: "/brand/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     siteName: "Noor-e-Islam",
     title: "Noor-e-Islam | Authentic Islamic Knowledge",
     description: "A reference driven Islamic knowledge library built for clarity and long term learning.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Noor-e-Islam wordmark" }],
+    images: [
+      {
+        url: "/brand/social/og-default.png",
+        width: 1200,
+        height: 630,
+        alt: "Noor geometric arch symbol and wordmark",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Noor-e-Islam | Authentic Islamic Knowledge",
     description: "A reference driven Islamic knowledge library built for clarity and long term learning.",
-    images: ["/og-image.svg"],
+    images: ["/brand/social/og-default.png"],
   },
 };
 
@@ -42,8 +60,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = resolveLocale(requestHeaders.get("x-noor-locale"));
 
   return (
-    <html lang={LOCALE_HTML[locale]} dir={isRtlLocale(locale) ? "rtl" : "ltr"} data-locale={locale}>
-      <body className={GeistSans.variable}>
+    <html lang={LOCALE_HTML[locale]} dir={isRtlLocale(locale) ? "rtl" : "ltr"} data-locale={locale} className={GeistSans.variable}>
+      <body>
         <LocaleEffects />
         {children}
       </body>

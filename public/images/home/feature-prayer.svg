@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-labelledby="title">
+  <title id="title">A mosque with a dome and minarets in warm gold light</title>
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf2" />
+      <stop offset="0.55" stop-color="#efe1bd" />
+      <stop offset="1" stop-color="#c9a96a" />
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e6a8" />
+      <stop offset="0.5" stop-color="#c6a45a" />
+      <stop offset="1" stop-color="#8a6426" />
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123c32" />
+      <stop offset="1" stop-color="#075b46" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe8a8" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#ffe8a8" stop-opacity="0" />
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#23140a" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  <circle cx="200" cy="130" r="130" fill="url(#glow)" />
+  <g filter="url(#shadow)">
+    <rect x="86" y="224" width="228" height="20" rx="7" fill="url(#dome)" />
+    <rect x="96" y="196" width="208" height="30" rx="4" fill="url(#stone)" stroke="#c6a45a" stroke-width="3" />
+    <path d="M124 196v-46c0-42 34-76 76-76s76 34 76 76v46Z" fill="url(#stone)" stroke="#c6a45a" stroke-width="3" />
+    <path d="M150 196v-44c0-28 22-50 50-50s50 22 50 50v44Z" fill="url(#dome)" stroke="#7a5b1f" stroke-width="2" />
+    <path d="M200 50V30" stroke="#c6a45a" stroke-width="4" />
+    <path d="M200 18c-10 10-10 22 0 30 10-8 10-20 0-30Z" fill="url(#dome)" stroke="#7a5b1f" stroke-width="2" />
+    <rect x="184" y="142" width="32" height="54" rx="16" fill="url(#door)" stroke="#c6a45a" stroke-width="2" />
+    <path d="M184 172h32" stroke="#c6a45a" stroke-width="2" opacity="0.7" />
+    <g fill="url(#stone)" stroke="#c6a45a" stroke-width="2">
+      <rect x="110" y="150" width="22" height="74" />
+      <rect x="268" y="150" width="22" height="74" />
+      <path d="M104 150h34l-8-18h-18Z" fill="url(#dome)" />
+      <path d="M262 150h34l-8-18h-18Z" fill="url(#dome)" />
+      <path d="M110 132c0-14 22-14 22 0Z" fill="url(#dome)" />
+      <path d="M268 132c0-14 22-14 22 0Z" fill="url(#dome)" />
+    </g>
+    <g fill="#f8e6a8" opacity="0.85">
+      <path d="M144 176h14v20h-14Z" />
+      <path d="M242 176h14v20h-14Z" />
+      <path d="M184 116h32v14h-32Z" />
+    </g>
+  </g>
+</svg>

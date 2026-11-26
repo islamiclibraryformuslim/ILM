@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="presentation">
+  <defs>
+    <pattern id="noor-geometric" width="180" height="180" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#c6a45a" stroke-width="1.4">
+        <path d="M90 0 180 90 90 180 0 90Z" />
+        <path d="M90 24 156 90 90 156 24 90Z" />
+        <path d="M0 0 180 180M180 0 0 180" />
+        <path d="M90 0v180M0 90h180" />
+        <path d="M90 54 126 90 90 126 54 90Z" />
+        <path d="M54 54h72v72H54Z" />
+        <circle cx="90" cy="90" r="8" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#noor-geometric)" opacity="0.28" />
+</svg>
