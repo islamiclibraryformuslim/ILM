@@ -11,7 +11,7 @@ describe("health API", () => {
       ok: true,
       data: {
         status: "ok",
-        service: "noor-e-islam",
+        service: "ilm",
         apiVersion: "v1",
       },
     });

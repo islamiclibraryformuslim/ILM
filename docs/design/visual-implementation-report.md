@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-`docs/design/landing-page-design.md` was used as the mandatory frontend design reference. The rules were translated into project-specific implementation guidance in `docs/design/noor-design-system.md`.
+`docs/design/landing-page-design.md` was used as the mandatory frontend design reference. The rules were translated into project-specific implementation guidance in `docs/design/ilm-design-system.md`.
 
 ## Design system delivered
 
@@ -14,7 +14,7 @@
 
 ## Pages and sections
 
-- Homepage implements the required sequence: floating navigation, hero, Quran exploration, Hadith library, Daily Dua, Islamic fundamentals, Prophet teachings, daily life guidance, myth versus fact, Stories of Prophets, independent tagline reveal, About Noor-e-Islam, FAQ, and footer.
+- Homepage implements the required sequence: floating navigation, hero, Quran exploration, Hadith library, Daily Dua, Islamic fundamentals, Prophet teachings, daily life guidance, myth versus fact, Stories of Prophets, independent tagline reveal, About ILM, FAQ, and footer.
 - Primary action is `Explore the Quran`; all modules are available from header, mobile drawer, module grid, and footer navigation.
 - Module pages share a consistent breadcrumb, hero, search, demonstration notice, topic structure, evidence panel, current status, and all-module section.
 - Search, donate, login, register, forgot-password, dashboard, admin, privacy, terms, and not-found pages use the same token system.

@@ -1,5 +1,7 @@
 # Implementation Roadmap
 
+> Current status addendum (Phase 0.7): this roadmap is historical/planning context. Current authoritative status is `docs/replication-audit/current-readiness-status.md`; the proposed content-free first Quran batch is `docs/replication-audit/phase-1-batch-1-authorization-proposal.md` and is not authorized.
+
 ## Status legend
 
 - **Done** — implemented and verified in this session.
@@ -31,7 +33,7 @@
 8. Implement API v1 health/search endpoints and Auth.js route.
 9. Add unit, integration, security, and E2E tests.
 10. Add Docker, CI, and remaining documentation.
-11. Apply `docs/design/landing-page-design.md` through `docs/design/noor-design-system.md`, homepage, shared components, and supporting pages.
+11. Apply `docs/design/landing-page-design.md` through `docs/design/ilm-design-system.md`, homepage, shared components, and supporting pages.
 12. Run typecheck, lint, unit tests, production build, audit, and Playwright E2E; report actual results in the implementation and visual reports.
 
 ## Phase gates

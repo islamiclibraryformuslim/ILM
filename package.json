@@ -1,5 +1,5 @@
 {
-  "name": "noor-e-islam",
+  "name": "ilm",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -22,7 +22,7 @@
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:migrate:diff": "prisma migrate diff",
     "prisma:seed": "tsx prisma/seed.ts",
-    "db:verify": "npm run prisma:validate && npm run prisma:migrate:diff -- --exit-code --from-migrations prisma/migrations --to-schema prisma/schema.prisma",
+    "db:verify": "tsx scripts/verify-db-config.ts && npm run prisma:validate && npm run prisma:migrate:diff -- --exit-code --from-migrations prisma/migrations --to-schema prisma/schema.prisma",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "check:full": "npm run check && npm run db:verify && npm run test:e2e"
   },

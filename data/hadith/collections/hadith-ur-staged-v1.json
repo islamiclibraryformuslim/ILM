@@ -1,0 +1,1220 @@
+{
+  "approvalStatus": "NOT_APPROVED",
+  "availabilityStatus": "OCR_REQUIRED",
+  "books": [
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 1.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 2.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 3.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 4.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 5.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "al-mustadrak-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:al-mustadrak-urdu:6",
+      "number": 6,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 6.pdf"
+      ],
+      "title": "Volume 6"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "jami-tirmidhi-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:jami-tirmidhi-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Jamia Tirmazi (Tehqiq-w-Takhreej Albani) 1 URDU.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "jami-tirmidhi-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:jami-tirmidhi-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Jamia Tirmazi (Tehqiq-w-Takhreej Albani) 2 URDU.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "mishkat-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:mishkat-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "MISHKAAT JILD-1 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "mishkat-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:mishkat-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "MISHKAAT JILD-2 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "mishkat-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:mishkat-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "MISHKAAT JILD-3 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 1.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 2.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 3.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 4.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 5.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:6",
+      "number": 6,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 6.pdf"
+      ],
+      "title": "Volume 6"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:7",
+      "number": 7,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 7.pdf"
+      ],
+      "title": "Volume 7"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:8",
+      "number": 8,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 8.pdf"
+      ],
+      "title": "Volume 8"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:9",
+      "number": 9,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 9.pdf"
+      ],
+      "title": "Volume 9"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:10",
+      "number": 10,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 10.pdf"
+      ],
+      "title": "Volume 10"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musannaf-ibn-abi-shaibah-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musannaf-ibn-abi-shaibah-urdu:11",
+      "number": 11,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 11.pdf"
+      ],
+      "title": "Volume 11"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 musnad ahmad ibn hanbal urdu 1-1837.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:1838",
+      "number": 1838,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "2 musnad ahmad ibn hanbal urdu 1838-4447.pdf"
+      ],
+      "title": "Volume 1838"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:4448",
+      "number": 4448,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "3 musnad ahmad ibn hanbal urdu 4448-7118.pdf"
+      ],
+      "title": "Volume 4448"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:7119",
+      "number": 7119,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "4 musnad ahmad ibn hanbal urdu 7119-10997.pdf"
+      ],
+      "title": "Volume 7119"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:10998",
+      "number": 10998,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "5 musnad ahmad ibn hanbal urdu 10998-14157.pdf"
+      ],
+      "title": "Volume 10998"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:14158",
+      "number": 14158,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "6 musnad ahmad ibn hanbal urdu 14158-16934.pdf"
+      ],
+      "title": "Volume 14158"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:16935",
+      "number": 16935,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "7 musnad ahmad ibn hanbal urdu 16935-18257.pdf"
+      ],
+      "title": "Volume 16935"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:18258",
+      "number": 18258,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "8 musnad ahmad ibn hanbal urdu 18258-20000.pdf"
+      ],
+      "title": "Volume 18258"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:20001",
+      "number": 20001,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "9 musnad ahmad ibn hanbal urdu 20001-21398.pdf"
+      ],
+      "title": "Volume 20001"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:21399",
+      "number": 21399,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "10 musnad ahmad ibn hanbal urdu 21399-24510.pdf"
+      ],
+      "title": "Volume 21399"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:24511",
+      "number": 24511,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "11 musnad ahmad ibn hanbal urdu 24511-26944.pdf"
+      ],
+      "title": "Volume 24511"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "musnad-ahmad-ibn-hanbal-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:musnad-ahmad-ibn-hanbal-urdu:26945",
+      "number": 26945,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "12 musnad ahmad ibn hanbal urdu 26945-28199.pdf"
+      ],
+      "title": "Volume 26945"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 1.pdf",
+        "Sahi Bukhari Darussalam Jild-1.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 2.pdf",
+        "Sahi Bukhari Darussalam Jild-2.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 3.pdf",
+        "Sahi Bukhari Darussalam Jild-3.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 4.pdf",
+        "Sahi Bukhari Darussalam Jild-4.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 5.pdf",
+        "Sahi Bukhari Darussalam Jild-5.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:6",
+      "number": 6,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 6.pdf",
+        "Sahi Bukhari Darussalam Jild-6.pdf"
+      ],
+      "title": "Volume 6"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:7",
+      "number": 7,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 7.pdf"
+      ],
+      "title": "Volume 7"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-bukhari-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-bukhari-urdu:8",
+      "number": 8,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 8.pdf"
+      ],
+      "title": "Volume 8"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 1.pdf",
+        "Sahih Muslim Urdu Vol 1.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 2.pdf",
+        "Sahih Muslim Urdu Vol 2.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 3.pdf",
+        "Sahih Muslim Urdu Vol 3.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 4.pdf",
+        "Sahih Muslim Urdu Vol 4.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 5.pdf",
+        "Sahih Muslim Urdu Vol 5.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sahih-muslim-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sahih-muslim-urdu:6",
+      "number": 6,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sahih Muslim Urdu Vol 6.pdf"
+      ],
+      "title": "Volume 6"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-abu-dawood-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-abu-dawood-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan abu dawood vol 1 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-abu-dawood-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-abu-dawood-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan abu dawood vol 2 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-abu-dawood-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-abu-dawood-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan abu dawood vol 3 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-abu-dawood-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-abu-dawood-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan abu dawood vol 4 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-ibne-maja-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-ibne-maja-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan ibne Maja vol 1 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-ibne-maja-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-ibne-maja-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan ibne Maja vol 2 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-ibne-maja-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-ibne-maja-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan ibne Maja vol 3 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-ibne-maja-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-ibne-maja-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan ibne Maja vol 4 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-ibne-maja-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-ibne-maja-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan ibne Maja vol 5 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:1",
+      "number": 1,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 1 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 1"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:2",
+      "number": 2,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 2 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 2"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:3",
+      "number": 3,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 3 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 3"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:4",
+      "number": 4,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 4 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 4"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:5",
+      "number": 5,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 5 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 5"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:6",
+      "number": 6,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 6 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 6"
+    },
+    {
+      "availabilityStatus": "OCR_REQUIRED",
+      "chapterTitles": [],
+      "collectionSlug": "sunan-nisai-urdu",
+      "hadithCount": 0,
+      "id": "book:ur:sunan-nisai-urdu:7",
+      "number": 7,
+      "publicationStatus": "UNAVAILABLE",
+      "sourceFiles": [
+        "Sunan Nisai vol 7 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Volume 7"
+    }
+  ],
+  "chapters": [],
+  "collections": [
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "editionHints": [],
+      "id": "collection:ur:al-mustadrak-urdu",
+      "pdfCount": 6,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "al-mustadrak-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Al Mustadrak Lil Hakim Jild 1.pdf",
+        "Al Mustadrak Lil Hakim Jild 2.pdf",
+        "Al Mustadrak Lil Hakim Jild 3.pdf",
+        "Al Mustadrak Lil Hakim Jild 4.pdf",
+        "Al Mustadrak Lil Hakim Jild 5.pdf",
+        "Al Mustadrak Lil Hakim Jild 6.pdf"
+      ],
+      "title": "Al Mustadrak Lil Hakim (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2
+      ],
+      "editionHints": [
+        "Tehqiq-w-Takhreej Albani"
+      ],
+      "id": "collection:ur:jami-tirmidhi-urdu",
+      "pdfCount": 2,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "jami-tirmidhi-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Jamia Tirmazi (Tehqiq-w-Takhreej Albani) 1 URDU.pdf",
+        "Jamia Tirmazi (Tehqiq-w-Takhreej Albani) 2 URDU.pdf"
+      ],
+      "title": "Jami Tirmidhi (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3
+      ],
+      "editionHints": [
+        "Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai"
+      ],
+      "id": "collection:ur:mishkat-urdu",
+      "pdfCount": 3,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "mishkat-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "MISHKAAT JILD-1 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf",
+        "MISHKAAT JILD-2 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf",
+        "MISHKAAT JILD-3 (Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai).pdf"
+      ],
+      "title": "Mishkat al-Masabih (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "editionHints": [],
+      "id": "collection:ur:musannaf-ibn-abi-shaibah-urdu",
+      "pdfCount": 11,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "musannaf-ibn-abi-shaibah-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "musannaf ibn abi shaibah 1.pdf",
+        "musannaf ibn abi shaibah 10.pdf",
+        "musannaf ibn abi shaibah 11.pdf",
+        "musannaf ibn abi shaibah 2.pdf",
+        "musannaf ibn abi shaibah 3.pdf",
+        "musannaf ibn abi shaibah 4.pdf",
+        "musannaf ibn abi shaibah 5.pdf",
+        "musannaf ibn abi shaibah 6.pdf",
+        "musannaf ibn abi shaibah 7.pdf",
+        "musannaf ibn abi shaibah 8.pdf",
+        "musannaf ibn abi shaibah 9.pdf"
+      ],
+      "title": "Musannaf Ibn Abi Shaibah (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        1838,
+        4448,
+        7119,
+        10998,
+        14158,
+        16935,
+        18258,
+        20001,
+        21399,
+        24511,
+        26945
+      ],
+      "editionHints": [],
+      "id": "collection:ur:musnad-ahmad-ibn-hanbal-urdu",
+      "pdfCount": 12,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "musnad-ahmad-ibn-hanbal-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "1 musnad ahmad ibn hanbal urdu 1-1837.pdf",
+        "10 musnad ahmad ibn hanbal urdu 21399-24510.pdf",
+        "11 musnad ahmad ibn hanbal urdu 24511-26944.pdf",
+        "12 musnad ahmad ibn hanbal urdu 26945-28199.pdf",
+        "2 musnad ahmad ibn hanbal urdu 1838-4447.pdf",
+        "3 musnad ahmad ibn hanbal urdu 4448-7118.pdf",
+        "4 musnad ahmad ibn hanbal urdu 7119-10997.pdf",
+        "5 musnad ahmad ibn hanbal urdu 10998-14157.pdf",
+        "6 musnad ahmad ibn hanbal urdu 14158-16934.pdf",
+        "7 musnad ahmad ibn hanbal urdu 16935-18257.pdf",
+        "8 musnad ahmad ibn hanbal urdu 18258-20000.pdf",
+        "9 musnad ahmad ibn hanbal urdu 20001-21398.pdf"
+      ],
+      "title": "Musnad Ahmad ibn Hanbal (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "editionHints": [
+        "Darussalam"
+      ],
+      "id": "collection:ur:sahih-bukhari-urdu",
+      "pdfCount": 14,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "sahih-bukhari-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "1 Sahih Bukhari Urdu Vol 1.pdf",
+        "1 Sahih Bukhari Urdu Vol 2.pdf",
+        "1 Sahih Bukhari Urdu Vol 3.pdf",
+        "1 Sahih Bukhari Urdu Vol 4.pdf",
+        "1 Sahih Bukhari Urdu Vol 5.pdf",
+        "1 Sahih Bukhari Urdu Vol 6.pdf",
+        "1 Sahih Bukhari Urdu Vol 7.pdf",
+        "1 Sahih Bukhari Urdu Vol 8.pdf",
+        "Sahi Bukhari Darussalam Jild-1.pdf",
+        "Sahi Bukhari Darussalam Jild-2.pdf",
+        "Sahi Bukhari Darussalam Jild-3.pdf",
+        "Sahi Bukhari Darussalam Jild-4.pdf",
+        "Sahi Bukhari Darussalam Jild-5.pdf",
+        "Sahi Bukhari Darussalam Jild-6.pdf"
+      ],
+      "title": "Sahih Bukhari (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "editionHints": [
+        "Darussalam"
+      ],
+      "id": "collection:ur:sahih-muslim-urdu",
+      "pdfCount": 11,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "sahih-muslim-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Sahi Muslim Darussalam 1.pdf",
+        "Sahi Muslim Darussalam 2.pdf",
+        "Sahi Muslim Darussalam 3.pdf",
+        "Sahi Muslim Darussalam 4.pdf",
+        "Sahi Muslim Darussalam 5.pdf",
+        "Sahih Muslim Urdu Vol 1.pdf",
+        "Sahih Muslim Urdu Vol 2.pdf",
+        "Sahih Muslim Urdu Vol 3.pdf",
+        "Sahih Muslim Urdu Vol 4.pdf",
+        "Sahih Muslim Urdu Vol 5.pdf",
+        "Sahih Muslim Urdu Vol 6.pdf"
+      ],
+      "title": "Sahih Muslim (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "editionHints": [
+        "Darussalam",
+        "Tahqeeq o Takhreej by Zubair Ali Zai"
+      ],
+      "id": "collection:ur:sunan-abu-dawood-urdu",
+      "pdfCount": 4,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "sunan-abu-dawood-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Sunan abu dawood vol 1 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan abu dawood vol 2 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan abu dawood vol 3 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan abu dawood vol 4 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Sunan Abu Dawud (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "editionHints": [
+        "Darussalam",
+        "Tahqeeq o Takhreej by Zubair Ali Zai"
+      ],
+      "id": "collection:ur:sunan-ibne-maja-urdu",
+      "pdfCount": 5,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "sunan-ibne-maja-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Sunan ibne Maja vol 1 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan ibne Maja vol 2 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan ibne Maja vol 3 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan ibne Maja vol 4 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf",
+        "Sunan ibne Maja vol 5 tahqeeq o Takhreej by zubair ali zai Darussalam.pdf"
+      ],
+      "title": "Sunan Ibn Majah (Urdu)",
+      "unitLabel": "Volume"
+    },
+    {
+      "approvalStatus": "NOT_APPROVED",
+      "availabilityStatus": "OCR_REQUIRED",
+      "bookNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "editionHints": [
+        "Tahqeeq o Takhreej by Zubair Ali Zai"
+      ],
+      "id": "collection:ur:sunan-nisai-urdu",
+      "pdfCount": 7,
+      "publicationStatus": "STAGED",
+      "recordCount": 0,
+      "slug": "sunan-nisai-urdu",
+      "sourceDefects": [],
+      "sourceFiles": [
+        "Sunan Nisai vol 1 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 2 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 3 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 4 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 5 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 6 tahqeeq o Takhreej by zubair ali zai.pdf",
+        "Sunan Nisai vol 7 tahqeeq o Takhreej by zubair ali zai.pdf"
+      ],
+      "title": "Sunan Nisai (Urdu)",
+      "unitLabel": "Volume"
+    }
+  ],
+  "correspondenceStatus": "UNRESOLVED",
+  "counts": {
+    "books": 64,
+    "chapters": 0,
+    "collections": 10,
+    "hadiths": 0
+  },
+  "datasetId": "hadith:ur:inventory-only",
+  "edition": {
+    "approvalStatus": "NOT_APPROVED",
+    "editionHints": [
+      "Darussalam",
+      "Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai",
+      "Tahqeeq o Takhreej by Zubair Ali Zai",
+      "Tehqiq-w-Takhreej Albani"
+    ],
+    "editionStatement": null,
+    "id": "hadith-edition:hadith-ur-inventory-only-v1",
+    "language": "ur",
+    "license": null,
+    "note": "Inventory-only edition. Urdu Hadith text requires OCR and review before records can be extracted.",
+    "pageCount": 54509,
+    "pdfCount": 75,
+    "publicationDate": null,
+    "publicationStatus": "STAGED",
+    "publisher": null,
+    "rightsStatus": "RIGHTS_UNCONFIRMED",
+    "sourceDirectory": "docs/PDF/Hadith-Collection-PDFs/Ur",
+    "sourceInventoryRef": "manifests/source-inventory-ur.v1.json",
+    "sourceWebsite": "local source PDF archive",
+    "textDirection": "rtl",
+    "title": "Urdu Hadith source PDF inventory",
+    "translator": null
+  },
+  "editionId": "hadith-edition:hadith-ur-inventory-only-v1",
+  "hadiths": [],
+  "language": "ur",
+  "languageRole": "TRANSLATION",
+  "publicationStatus": "STAGED",
+  "schemaVersion": 1,
+  "sourceInventoryRef": "manifests/source-inventory-ur.v1.json",
+  "textDirection": "rtl",
+  "version": "hadith-ur-staged-v1"
+}

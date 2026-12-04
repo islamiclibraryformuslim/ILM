@@ -10,6 +10,8 @@ export type HomeIconName =
   | "teachings"
   | "prayer"
   | "duas"
+  | "calendar"
+  | "location"
   | "more"
   | "knowledge"
   | "authentic"
@@ -77,6 +79,19 @@ const paths: Record<HomeIconName, ReactNode> = {
   duas: (
     <>
       <path d="M7.5 11.5V5.8a1.3 1.3 0 0 1 2.6 0v4.6-5.6a1.3 1.3 0 0 1 2.6 0v5.2-4.6a1.3 1.3 0 0 1 2.6 0v5.2-3.5a1.3 1.3 0 0 1 2.6 0v7.4c0 3-2.4 5.5-5.5 5.5h-1.3c-1.6 0-3-.8-3.8-2L4.6 13.5c-.8-1.2-.2-2.6 1.1-2.8.7-.1 1.3.2 1.8.8Z" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="16" rx="2" />
+      <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" />
+      <path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" />
+    </>
+  ),
+  location: (
+    <>
+      <path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" />
+      <circle cx="12" cy="9" r="2.5" />
     </>
   ),
   more: (

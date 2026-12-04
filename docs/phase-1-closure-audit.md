@@ -61,7 +61,7 @@ Final recommendation: Phase 1 may remain closed **as an implementation milestone
   - 16 modified tracked files.
   - 10 untracked Phase 1.1/1.2 implementation, test, and report files.
   - No `next-env.d.ts` modification after the prior targeted restore.
-- Verification after writing this report also showed `docs/design/NOOR_VISUAL_AUDIT.md` as untracked.
+- Verification after writing this report also showed `docs/design/ILM_VISUAL_AUDIT.md` as untracked.
 - This report adds one new untracked documentation file.
 
 Classification: **A** — the intended Phase 1.2 release set is not captured in a commit.

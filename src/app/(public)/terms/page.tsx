@@ -6,7 +6,7 @@ import { ReadingPanel } from "@/components/ui/ReadingPanel";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "Terms for using the Noor-e-Islam foundation build and its demonstration content.",
+  description: "Terms for using the ILM foundation build and its demonstration content.",
 };
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
         compact
         eyebrow="Legal"
         title="Terms of use"
-        description="Terms for using the Noor-e-Islam foundation build and its demonstration content."
+        description="Terms for using the ILM foundation build and its demonstration content."
         breadcrumbs={[{ label: "Terms" }]}
         icon={<HomeIcon name="authentic" className="h-500 w-500" />}
       />

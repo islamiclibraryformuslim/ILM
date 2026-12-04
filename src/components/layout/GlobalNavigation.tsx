@@ -61,7 +61,7 @@ export function GlobalSidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 flex-col overflow-y-auto border-r border-brand-gold/20 bg-brand-forest px-200 py-300 text-brand-surface lg:flex" data-brand-surface="dark" aria-label="Application sidebar">
       <Logo tone="dark" />
-      <p className="mt-500 text-caption-3 uppercase tracking-[0.18em] text-brand-gold">Explore Noor</p>
+      <p className="mt-500 text-caption-3 uppercase tracking-[0.18em] text-brand-gold">Explore ILM</p>
       <div className="mt-200"><NavigationLinks /></div>
       <div className="mt-auto border-t border-brand-surface/15 pt-300">
         <Link href="/search" className="interactive flex items-center gap-200 rounded-xl px-200 py-100 text-body-5 text-brand-surface/75 hover:bg-brand-surface/10 hover:text-brand-gold">

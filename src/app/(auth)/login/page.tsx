@@ -4,7 +4,7 @@ import { LoginForm } from "@/components/forms/LoginForm";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Sign in to your Noor-e-Islam account.",
+  description: "Sign in to your ILM account.",
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ registered?: string }> }) {

@@ -1,6 +1,6 @@
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Container } from "@/components/ui/Container";
-import { NoorArchitecture } from "@/components/visual/NoorArchitecture";
+import { IlmArchitecture } from "@/components/visual/IlmArchitecture";
 
 export default function NotFound() {
   return (
@@ -14,7 +14,7 @@ export default function NotFound() {
       <main id="main-content">
         <Container className="py-800">
           <section aria-labelledby="not-found-heading" className="relative mx-auto max-w-prose overflow-hidden rounded-2xl border border-brand-line bg-brand-surface p-400 shadow-card">
-            <NoorArchitecture variant="portal" className="pointer-events-none absolute -right-500 -top-500 h-full w-full text-brand-gold/15" />
+            <IlmArchitecture variant="portal" className="pointer-events-none absolute -right-500 -top-500 h-full w-full text-brand-gold/15" />
             <div className="relative z-10">
               <p className="text-caption-3 uppercase text-brand-gold-accessible">404</p>
               <h1 id="not-found-heading" className="mt-200 text-heading-4 text-brand-forest sm:text-heading-3">

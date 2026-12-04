@@ -19,7 +19,7 @@ export function proxy(request: NextRequest) {
   ].join("; ");
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-noor-locale", resolveLocale(request.nextUrl.searchParams.get("lang")));
+  requestHeaders.set("x-ilm-locale", resolveLocale(request.nextUrl.searchParams.get("lang")));
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
 

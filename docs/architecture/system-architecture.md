@@ -1,4 +1,4 @@
-# Noor-e-Islam — System Architecture
+# ILM — System Architecture
 
 ## 1. Repository state at architecture time
 
@@ -9,7 +9,7 @@
 
 ## 2. Architectural decision
 
-Noor-e-Islam will be implemented as a **modular monolith** using Next.js App Router, TypeScript strict mode, Tailwind CSS, PostgreSQL, and Prisma. Business logic lives in domain modules and application services; UI components never access the database directly.
+ILM will be implemented as a **modular monolith** using Next.js App Router, TypeScript strict mode, Tailwind CSS, PostgreSQL, and Prisma. Business logic lives in domain modules and application services; UI components never access the database directly.
 
 This choice avoids premature microservices while preserving a clean path to future mobile applications through a versioned REST API (`/api/v1`) that shares the same database and domain services.
 

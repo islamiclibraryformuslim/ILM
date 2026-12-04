@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { NoorArchitecture } from "@/components/visual/NoorArchitecture";
+import { IlmArchitecture } from "@/components/visual/IlmArchitecture";
 
 export function SectionHeading({
   eyebrow,
@@ -21,7 +21,7 @@ export function SectionHeading({
       <div className="max-w-prose">
         {eyebrow ? (
           <div className="mb-100 flex items-center gap-100">
-            <NoorArchitecture variant="eyebrow" className="h-300 w-300 shrink-0 text-brand-gold-accessible/70" />
+            <IlmArchitecture variant="eyebrow" className="h-300 w-300 shrink-0 text-brand-gold-accessible/70" />
             <p className="text-caption-3 uppercase tracking-[0.18em] text-brand-gold-accessible">{eyebrow}</p>
           </div>
         ) : null}

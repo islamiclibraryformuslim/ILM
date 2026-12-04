@@ -1,6 +1,6 @@
-# Noor-e-Islam
+# ILM
 
-Foundation build of an enterprise-grade Islamic knowledge and learning platform.
+**Islamic Library for Muslim** — foundation build of an enterprise-grade Islamic knowledge and learning platform.
 
 ## Current status
 
@@ -21,13 +21,22 @@ This repository contains a **foundation implementation**, not a public religious
 npm ci
 npm run prisma:generate
 Copy-Item .env.example .env
-# Update DATABASE_URL and AUTH_SECRET in .env
+# Replace the placeholder database credentials and AUTH_SECRET in .env.
+# Host-run commands use localhost; ensure the ilm and ilm_shadow databases exist.
+npm run db:verify
 npm run prisma:migrate:dev -- --name init
 npm run prisma:seed
 npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+## Database hostnames
+
+- Prisma, migrations, and `npm run db:verify` running on the Windows host use `localhost:5432`.
+- The application container started by Docker Compose uses the `postgres` service hostname. Compose builds that URL from `POSTGRES_*`; set `DOCKER_DATABASE_URL` only to override it.
+- `DATABASE_URL` and `SHADOW_DATABASE_URL` must point at different databases (`ilm` and `ilm_shadow`). `db:verify` checks for missing URLs, placeholder credentials, and identical targets before running Prisma.
+- Create the shadow database once, for example `CREATE DATABASE ilm_shadow;`, and use a database user that can create and drop its own shadow database.
 
 ## scripts
 
@@ -43,6 +52,7 @@ Open `http://localhost:3000`.
 | `npm run prisma:generate` | Generate Prisma client |
 | `npm run prisma:migrate:deploy` | Apply migrations in staging/production |
 | `npm run prisma:seed` | Insert demonstration-only records |
+| `npm run db:verify` | Check database URLs, then verify migration history matches the schema |
 | `npm run check` | Typecheck, lint, tests, build |
 
 ## Architecture

@@ -1,4 +1,4 @@
-# NOOR Application — Complete Inventory (as of inventory date)
+# ILM Application — Complete Inventory (as of inventory date)
 
 ## Root Layouts
 1. src/app/layout.tsx — Root App Router layout
@@ -71,9 +71,9 @@
 53. src/app/not-found.tsx — 404 page
 
 ## Design System Artifacts
-53. docs/design/NOOR_BRAND_GUIDELINES.md — Brand guidelines (rewritten)
-54. docs/design/NOOR_VISUAL_AUDIT.md — Visual audit (Step 1, historical)
-55. docs/design/NOOR_PRODUCT_ASSETS.md — Product assets doc
+53. docs/design/ILM_BRAND_GUIDELINES.md — Brand guidelines (rewritten)
+54. docs/design/ILM_VISUAL_AUDIT.md — Visual audit (Step 1, historical)
+55. docs/design/ILM_PRODUCT_ASSETS.md — Product assets doc
 55. docs/phase-1.2-progress.md — Phase 1.2 progress records
 56. docs/phase-1.1-audit-report.md — Phase 1.1 audit
 57. docs/full-project-status-audit.md — Full project audit

@@ -21,42 +21,42 @@ jobs:
           echo "::add-mask::$CI_PASSWORD"
           echo "::add-mask::$CI_AUTH_SECRET"
           {
-            echo "POSTGRES_USER=noor_ci"
+            echo "POSTGRES_USER=ilm_ci"
             echo "POSTGRES_PASSWORD=$CI_PASSWORD"
-            echo "POSTGRES_DB=noor_test"
-            echo "SHADOW_POSTGRES_DB=noor_shadow"
-            echo "DATABASE_URL=postgresql://noor_ci:${CI_PASSWORD}@127.0.0.1:5432/noor_test?schema=public"
-            echo "SHADOW_DATABASE_URL=postgresql://noor_ci:${CI_PASSWORD}@127.0.0.1:5433/noor_shadow?schema=public"
+            echo "POSTGRES_DB=ilm_test"
+            echo "SHADOW_POSTGRES_DB=ilm_shadow"
+            echo "DATABASE_URL=postgresql://ilm_ci:${CI_PASSWORD}@127.0.0.1:5432/ilm_test?schema=public"
+            echo "SHADOW_DATABASE_URL=postgresql://ilm_ci:${CI_PASSWORD}@127.0.0.1:5433/ilm_shadow?schema=public"
             echo "AUTH_SECRET=$CI_AUTH_SECRET"
             echo "AUTH_TRUST_HOST=true"
             echo "TRUST_PROXY=false"
-            echo "NEXT_PUBLIC_APP_URL=https://noor-ci.test"
-            echo "CSRF_ALLOWED_ORIGINS=https://noor-ci.test"
+            echo "NEXT_PUBLIC_APP_URL=https://ilm-ci.test"
+            echo "CSRF_ALLOWED_ORIGINS=https://ilm-ci.test"
             echo "RATE_LIMIT_BACKEND=postgres"
           } >> "$GITHUB_ENV"
       - name: Start disposable PostgreSQL services
         run: |
-          docker run -d --name noor-ci-postgres \
+          docker run -d --name ilm-ci-postgres \
             -e POSTGRES_USER="$POSTGRES_USER" \
             -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
             -e POSTGRES_DB="$POSTGRES_DB" \
             -p 5432:5432 \
             postgres:18-alpine
-          docker run -d --name noor-ci-postgres-shadow \
+          docker run -d --name ilm-ci-postgres-shadow \
             -e POSTGRES_USER="$POSTGRES_USER" \
             -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
             -e POSTGRES_DB="$SHADOW_POSTGRES_DB" \
             -p 5433:5432 \
             postgres:18-alpine
           for attempt in $(seq 1 60); do
-            if docker exec noor-ci-postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB" >/dev/null 2>&1 &&
-              docker exec noor-ci-postgres-shadow pg_isready -U "$POSTGRES_USER" -d "$SHADOW_POSTGRES_DB" >/dev/null 2>&1; then
+            if docker exec ilm-ci-postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB" >/dev/null 2>&1 &&
+              docker exec ilm-ci-postgres-shadow pg_isready -U "$POSTGRES_USER" -d "$SHADOW_POSTGRES_DB" >/dev/null 2>&1; then
               exit 0
             fi
             sleep 1
           done
-          docker logs noor-ci-postgres
-          docker logs noor-ci-postgres-shadow
+          docker logs ilm-ci-postgres
+          docker logs ilm-ci-postgres-shadow
           exit 1
       - run: npm ci
       - run: npm run prisma:validate
@@ -73,4 +73,4 @@ jobs:
       - run: npm run test:e2e
       - name: Stop disposable PostgreSQL services
         if: always()
-        run: docker rm -f noor-ci-postgres noor-ci-postgres-shadow >/dev/null 2>&1 || true
+        run: docker rm -f ilm-ci-postgres ilm-ci-postgres-shadow >/dev/null 2>&1 || true

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Administration",
-  description: "Role protected administration foundation for Noor-e-Islam.",
+  description: "Role protected administration foundation for ILM.",
 };
 
 const adminSections = [

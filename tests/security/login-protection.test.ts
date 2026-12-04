@@ -118,7 +118,7 @@ function createDeps(options: CreateDepsOptions = {}) {
 }
 
 function makeRequest(source = "203.0.113.1"): Request {
-  return new Request("https://noor.test/login", {
+  return new Request("https://ilm.test/login", {
     method: "POST",
     headers: { "x-forwarded-for": source },
   });

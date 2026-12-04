@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Personal reading dashboard for registered Noor-e-Islam users.",
+  description: "Personal reading dashboard for registered ILM users.",
 };
 
 export default async function DashboardPage() {

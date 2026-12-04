@@ -1,0 +1,26 @@
+{
+  "approvalStatus": "NOT_APPROVED",
+  "editionHints": [
+    "Darussalam",
+    "Tahkeem-o-Takhreej of Sheikh Hafiz Zubair Ali Zai",
+    "Tahqeeq o Takhreej by Zubair Ali Zai",
+    "Tehqiq-w-Takhreej Albani"
+  ],
+  "editionStatement": null,
+  "id": "hadith-edition:hadith-ur-inventory-only-v1",
+  "language": "ur",
+  "license": null,
+  "note": "Inventory-only edition. Urdu Hadith text requires OCR and review before records can be extracted.",
+  "pageCount": 54509,
+  "pdfCount": 75,
+  "publicationDate": null,
+  "publicationStatus": "STAGED",
+  "publisher": null,
+  "rightsStatus": "RIGHTS_UNCONFIRMED",
+  "sourceDirectory": "docs/PDF/Hadith-Collection-PDFs/Ur",
+  "sourceInventoryRef": "manifests/source-inventory-ur.v1.json",
+  "sourceWebsite": "local source PDF archive",
+  "textDirection": "rtl",
+  "title": "Urdu Hadith source PDF inventory",
+  "translator": null
+}

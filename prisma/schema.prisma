@@ -37,6 +37,7 @@ enum ContentType {
   CONCEPT
   MYTH_FACT
   PROPHET_STORY
+  QURAN_EDITION
 }
 
 enum ContentStatus {
@@ -53,6 +54,12 @@ enum TextVariantType {
   SOURCE
   TRANSLATION
   TRANSLITERATION
+}
+
+enum QuranEditionKind {
+  SOURCE
+  TRANSLATION
+  STRUCTURAL
 }
 
 enum ReviewStatus {
@@ -228,6 +235,7 @@ model License {
   sources             Source[]      @relation("SourceLicense")
   textVariants        TextVariant[] @relation("VariantLicense")
   mediaAssets         MediaAsset[]  @relation("MediaLicense")
+  quranEditions       QuranEdition[] @relation("EditionLicense")
 
   @@unique([name, holder])
   @@index([verified])
@@ -249,6 +257,7 @@ model Source {
   references         Reference[]       @relation("SourceReferences")
   textVariants       TextVariant[]     @relation("VariantSource")
   scholarlyOpinions  ScholarlyOpinion[] @relation("OpinionSource")
+  quranEditions      QuranEdition[]    @relation("EditionSource")
 
   @@unique([name, edition])
   @@index([verificationStatus])
@@ -282,6 +291,8 @@ model ContentItem {
   readingLists        ReadingListItem[]
   readingProgress     ReadingProgress[]
   favoriteDuas        FavoriteDua[]
+  quranEditions       QuranEdition[]         @relation("EditionContent")
+  quranAyahTexts      QuranAyahText[]        @relation("AyahTextContent")
 
   @@index([type, status])
   @@index([isDemo, status])
@@ -724,4 +735,101 @@ model RateLimitCounter {
 
   @@index([windowStart])
   @@map("rate_limit_counters")
+}
+
+model QuranEdition {
+  id                String             @id @default(uuid()) @db.Uuid
+  kind              QuranEditionKind
+  label             String             @db.VarChar(160)
+  languageCode      String             @db.VarChar(35)
+  versionLabel      String?            @db.VarChar(80)
+  attribution       String?            @db.VarChar(1000)
+  artifactReference String             @db.VarChar(2048)
+  artifactChecksum  String             @db.VarChar(128)
+  fetchedAt         DateTime           @db.Timestamptz(6)
+  sourceId          String             @db.Uuid
+  licenseId         String             @db.Uuid
+  contentItemId     String             @db.Uuid
+  createdAt         DateTime           @default(now()) @db.Timestamptz(6)
+  source            Source             @relation("EditionSource", fields: [sourceId], references: [id], onDelete: Restrict)
+  license           License            @relation("EditionLicense", fields: [licenseId], references: [id], onDelete: Restrict)
+  contentItem       ContentItem        @relation("EditionContent", fields: [contentItemId], references: [id], onDelete: Restrict)
+  surahs            QuranSurah[]
+  ayahTexts         QuranAyahText[]
+  juzBoundaries     QuranJuzBoundary[]
+
+  @@unique([artifactReference, artifactChecksum])
+  @@unique([contentItemId])
+  @@index([kind])
+  @@index([sourceId])
+  @@index([licenseId])
+  @@map("quran_editions")
+}
+
+model QuranSurah {
+  id                String       @id @default(uuid()) @db.Uuid
+  metadataEditionId String       @db.Uuid
+  number            Int
+  slug              String       @db.VarChar(64)
+  name              String       @db.VarChar(160)
+  nameArabic        String?      @db.VarChar(160)
+  ayahCount         BigInt?
+  revelationOrder   Int?
+  createdAt         DateTime     @default(now()) @db.Timestamptz(6)
+  metadataEdition   QuranEdition @relation(fields: [metadataEditionId], references: [id], onDelete: Restrict)
+  ayahs             QuranAyah[]
+
+  @@unique([number])
+  @@unique([slug])
+  @@index([metadataEditionId])
+  @@map("quran_surahs")
+}
+
+model QuranAyah {
+  id                 String             @id @default(uuid()) @db.Uuid
+  surahId            String             @db.Uuid
+  ayahNumber         BigInt
+  createdAt          DateTime           @default(now()) @db.Timestamptz(6)
+  surah              QuranSurah         @relation(fields: [surahId], references: [id], onDelete: Restrict)
+  texts              QuranAyahText[]
+  juzStartBoundaries QuranJuzBoundary[] @relation("JuzStartAyah")
+  juzEndBoundaries   QuranJuzBoundary[] @relation("JuzEndAyah")
+
+  @@unique([surahId, ayahNumber])
+  @@map("quran_ayahs")
+}
+
+model QuranAyahText {
+  id            String       @id @default(uuid()) @db.Uuid
+  ayahId        String       @db.Uuid
+  editionId     String       @db.Uuid
+  contentItemId String       @db.Uuid
+  text          String       @db.Text
+  createdAt     DateTime     @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(6)
+  ayah          QuranAyah    @relation(fields: [ayahId], references: [id], onDelete: Restrict)
+  edition       QuranEdition @relation(fields: [editionId], references: [id], onDelete: Restrict)
+  contentItem   ContentItem  @relation("AyahTextContent", fields: [contentItemId], references: [id], onDelete: Restrict)
+
+  @@unique([ayahId, editionId])
+  @@unique([contentItemId])
+  @@index([editionId])
+  @@map("quran_ayah_texts")
+}
+
+model QuranJuzBoundary {
+  id          String       @id @default(uuid()) @db.Uuid
+  editionId   String       @db.Uuid
+  juzNumber   Int
+  startAyahId String       @db.Uuid
+  endAyahId   String       @db.Uuid
+  createdAt   DateTime     @default(now()) @db.Timestamptz(6)
+  edition     QuranEdition @relation(fields: [editionId], references: [id], onDelete: Restrict)
+  startAyah   QuranAyah    @relation("JuzStartAyah", fields: [startAyahId], references: [id], onDelete: Restrict)
+  endAyah     QuranAyah    @relation("JuzEndAyah", fields: [endAyahId], references: [id], onDelete: Restrict)
+
+  @@unique([editionId, juzNumber])
+  @@index([startAyahId])
+  @@index([endAyahId])
+  @@map("quran_juz_boundaries")
 }

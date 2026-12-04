@@ -6,57 +6,43 @@ export function HomeFeatureCard({
   description,
   href,
   image,
-  tone,
+  selected = false,
 }: {
   title: string;
   description: string;
   href: string;
   image: string;
-  tone: "dark" | "light";
+  selected?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-300 shadow-floating transition-transform duration-500 ease-brand motion-safe:hover:-translate-y-1 ${
-        tone === "dark"
-          ? "border-brand-gold/25 bg-brand-forest text-brand-surface"
-          : "border-brand-line bg-brand-ivory text-brand-forest"
+      className={`group relative flex min-h-[178px] flex-col rounded-xl border px-6 pb-4 pt-3 transition-all duration-500 ease-brand motion-safe:hover:-translate-y-1 hover:shadow-card ${
+        selected
+          ? "border-[#8fb6a1] bg-[#eef5ee]"
+          : "border-[#e6d7bb] bg-[#fcf8f1] hover:border-[#c9ad75]"
       }`}
     >
-      {tone === "dark" ? (
-        <img
-          src="/images/home/hero-pattern.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10"
-        />
-      ) : null}
-      <div className="relative flex flex-1 flex-col">
-        <div className="flex h-[190px] items-center justify-center">
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            width={400}
-            height={280}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-contain drop-shadow-2xl"
-          />
-        </div>
-        <div className="mt-200">
-          <h3 className="text-heading-5">{title}</h3>
-          <p className={`mt-100 text-body-6 ${tone === "dark" ? "text-brand-surface/75" : "text-brand-muted"}`}>
-            {description}
-          </p>
-        </div>
-        <span
-          aria-hidden="true"
-          className="mt-300 inline-flex h-500 w-500 items-center justify-center self-end rounded-full bg-brand-gold text-brand-forest shadow-card transition-transform duration-500 ease-brand motion-safe:group-hover:translate-x-1"
-        >
-          <HomeIcon name="arrow" className="h-200 w-200" />
-        </span>
-      </div>
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="h-10 w-[50px] object-contain object-left"
+      />
+      <h3 className="mt-[6px] text-[18px] font-semibold leading-[1.2] tracking-[-0.015em] text-[#102d26]">
+        {title}
+      </h3>
+      <p className="mt-1 max-w-[180px] text-[13px] font-normal leading-[1.35] text-[#4f5e56]">
+        {description}
+      </p>
+      <span
+        aria-hidden="true"
+        className="mt-auto flex h-6 w-6 items-center justify-center rounded-full border border-[#d8bd84] bg-[#fdfaf2] text-[#9a762f] transition-colors duration-300 ease-brand group-hover:border-[#b78f43] group-hover:bg-[#f6e8c8]"
+      >
+        <HomeIcon name="arrow" className="h-[13px] w-[13px]" />
+      </span>
     </Link>
   );
 }

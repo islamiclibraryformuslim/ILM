@@ -127,11 +127,11 @@ async function main(): Promise<void> {
   await prisma.rolePermission.createMany({ data: links, skipDuplicates: true });
 
   const demoLicense = await prisma.license.upsert({
-    where: { name_holder: { name: "Demonstration Only", holder: "Noor-e-Islam" } },
+    where: { name_holder: { name: "Demonstration Only", holder: "ILM" } },
     update: {},
     create: {
       name: "Demonstration Only",
-      holder: "Noor-e-Islam",
+      holder: "ILM",
       licenseType: "DEMONSTRATION",
       attributionRequired: false,
       verified: false,

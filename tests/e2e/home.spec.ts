@@ -23,10 +23,11 @@ test("homepage presents the immersive discovery structure", async ({ page }) => 
     await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
   }
 
-  await expect(page.getByRole("region", { name: "A quieter way to learn." })).toBeVisible();
+  const library = page.getByRole("region", { name: "A quieter way to learn." });
+  await expect(library).toBeVisible();
 
-  for (const name of ["The Holy Quran", "Hadith & Sunnah", "Prayer & Worship", "Duas & Supplications", "Hajj & Umrah"]) {
-    await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
+  for (const name of ["Quran", "Hadith", "Teachings", "Daily Life", "Duas", "Seerah"]) {
+    await expect(library.getByRole("link", { name: new RegExp(name) })).toBeVisible();
   }
 
   await expect(page.getByRole("heading", { name: "Rooted in knowledge" })).toBeVisible();
@@ -34,11 +35,12 @@ test("homepage presents the immersive discovery structure", async ({ page }) => 
   await expect(page.getByRole("link", { name: "Terms of use" })).toBeVisible();
 });
 
-test("module pages clearly identify demonstration content", async ({ page }) => {
+test("quran route clearly identifies validated content", async ({ page }) => {
   await gotoWithHydration(page, "/quran");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("The Quran");
-  await expect(page.getByLabel("Demonstration content notice")).toBeVisible();
-  await expect(page.getByRole("region", { name: "Continue learning" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Al-Quran");
+  await expect(page.getByRole("region", { name: "Browse the Quran" })).toBeVisible();
+  await expect(page.locator("[data-quran-content]")).toBeVisible();
+  await expect(page.getByLabel("Demonstration content notice")).toHaveCount(0);
 });
 
 test("language selection updates document language and direction", async ({ page }) => {

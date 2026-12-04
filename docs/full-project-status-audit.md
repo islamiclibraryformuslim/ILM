@@ -1,12 +1,14 @@
 # Full Project Status Audit
 
+> Current status addendum (Phase 0.7): this audit is preserved as a historical point-in-time report. Later commits and the Phase 0.6/0.7 documentation set supersede its Git baseline and planning status for current decisions. Use `docs/replication-audit/current-readiness-status.md` for current status.
+
 Date: 2026-11-25  
 Repository: `F:\AI Project\Noor-e-islam`  
 Scope: whole-project inspection and verification only. No implementation, migration, dependency, Git, test, or configuration changes were made except creating this report.
 
 ## A. Executive Summary
 
-Noor-e-Islam has a substantial, internally consistent foundation: Next.js App Router, TypeScript, Tailwind design system, Prisma schema/migration, RBAC, API envelope, Auth.js credentials flow, CSP nonces, rate-limit primitives, CI/Docker scaffolding, and responsive public pages are present. Core checks available in this audit were clean: `npm run typecheck`, `npm run lint`, `npm run test` without `DATABASE_URL`, `npm run prisma:validate`, and `npm audit --omit=dev --audit-level=high` passed.
+ILM has a substantial, internally consistent foundation: Next.js App Router, TypeScript, Tailwind design system, Prisma schema/migration, RBAC, API envelope, Auth.js credentials flow, CSP nonces, rate-limit primitives, CI/Docker scaffolding, and responsive public pages are present. Core checks available in this audit were clean: `npm run typecheck`, `npm run lint`, `npm run test` without `DATABASE_URL`, `npm run prisma:validate`, and `npm audit --omit=dev --audit-level=high` passed.
 
 The repository is **not a production-ready Islamic knowledge product**. It is a verified foundation/demo build with no licensed or qualified-reviewed religious content, no working CMS, no production deployment/backup/monitoring/rollback, and several high-risk security and CI/runtime configuration gaps. Public launch should not proceed until P0 items in section R are closed and the launch checklist in section T is green.
 
@@ -244,7 +246,7 @@ Evidence:
 - `src/lib/i18n/locales.ts:3-9` defines locales and content-language flags.
 - `src/lib/i18n/locales.ts:45-52`: `getClientLocale()` reads `?lang`, while `getServerLocale()` always returns `EN`.
 - `src/components/layout/LanguageSelector.tsx:23-27` rewrites only the current path with `?lang=...`.
-- `src/proxy.ts:22` sets `x-noor-locale` from the request query parameter.
+- `src/proxy.ts:22` sets `x-ilm-locale` from the request query parameter.
 - `src/app/layout.tsx:41-45` resolves server locale from that header.
 - Header/footer/module links generally use plain paths without preserving `lang`.
 
@@ -747,7 +749,7 @@ If any criterion is missing, the correct status remains “foundation/demo build
 
 ## W. Final Verdict
 
-Noor-e-Islam is a **well-structured foundation with strong local verification and several high-value security primitives**, but it is **not ready for public launch or real religious content publication**.
+ILM is a **well-structured foundation with strong local verification and several high-value security primitives**, but it is **not ready for public launch or real religious content publication**.
 
 The immediate blockers are not visual polish: they are CI correctness, auth hardening, production configuration, audit wiring, CMS implementation, licensed content acquisition/editorial review, and operational readiness. Completing section R’s P0 items would make the foundation trustworthy for internal review. Completing phases 2-4 would make the project a credible public Islamic knowledge platform.
 

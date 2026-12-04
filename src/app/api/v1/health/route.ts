@@ -7,7 +7,7 @@ export async function GET() {
   return withApiHandler(() =>
     apiSuccess({
       status: "ok",
-      service: "noor-e-islam",
+      service: "ilm",
       apiVersion: "v1",
       timestamp: new Date().toISOString(),
     }),

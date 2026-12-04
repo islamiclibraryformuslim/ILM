@@ -61,12 +61,15 @@ describe("production docker configuration", () => {
     expect(dockerfile).toContain("STOPSIGNAL SIGTERM");
   });
 
-  it("provides compose-compatible example values", () => {
+  it("provides host-run example values and a separate Docker database override", () => {
     expect(envExample).toContain('POSTGRES_PASSWORD="replace_me_with_strong_password"');
-    expect(envExample).toContain("@postgres:5432/noor_e_islam");
+    expect(envExample).toContain("@localhost:5432/ilm");
+    expect(envExample).toContain("@localhost:5432/ilm_shadow");
     expect(envExample).toContain('TRUST_PROXY="false"');
     expect(envExample).toContain('RATE_LIMIT_BACKEND="postgres"');
-    expect(envExample).toContain('NEXT_PUBLIC_APP_URL="https://noor.local.test"');
+    expect(envExample).toContain('NEXT_PUBLIC_APP_URL="https://ilm.local.test"');
+    expect(compose).toContain("${DOCKER_DATABASE_URL:-");
+    expect(compose).toContain("@postgres:5432/${POSTGRES_DB:-ilm}");
   });
 
   it("classifies dotenv as a runtime dependency", () => {

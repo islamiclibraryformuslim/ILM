@@ -6,7 +6,7 @@ import { ReadingPanel } from "@/components/ui/ReadingPanel";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How Noor-e-Islam handles account details, search queries and demonstration content.",
+  description: "How ILM handles account details, search queries and demonstration content.",
 };
 
 export default function PrivacyPage() {

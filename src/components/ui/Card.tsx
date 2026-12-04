@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import { NoorArchitecture } from "@/components/visual/NoorArchitecture";
+import { IlmArchitecture } from "@/components/visual/IlmArchitecture";
 
 type CardTone = "surface" | "ivory" | "dark";
 
@@ -22,7 +22,7 @@ export function Card({ children, className = "", tone = "surface", ...rest }: Ca
       data-brand-surface={tone === "dark" ? "dark" : undefined}
       className={`relative overflow-hidden rounded-2xl border p-300 shadow-card ${tones[tone]} ${className}`}
     >
-      <NoorArchitecture
+      <IlmArchitecture
         variant="card"
         className={`pointer-events-none absolute -right-400 -top-400 h-900 w-900 ${tone === "dark" ? "text-brand-gold/15" : "text-brand-gold/10"}`}
       />

@@ -19,7 +19,7 @@
 ## Backup command
 
 ```powershell
-pg_dump "$env:DATABASE_URL" --format=custom --file=noor-e-islam.backup
+pg_dump "$env:DATABASE_URL" --format=custom --file=ilm-e-islam.backup
 ```
 
 Store the backup encrypted in a location separate from the database host.
@@ -30,7 +30,7 @@ Store the backup encrypted in a location separate from the database host.
 2. Restore the latest backup:
 
 ```powershell
-pg_restore --clean --if-exists --dbname="$env:RESTORE_DATABASE_URL" noor-e-islam.backup
+pg_restore --clean --if-exists --dbname="$env:RESTORE_DATABASE_URL" ilm-e-islam.backup
 ```
 
 3. Apply migrations:

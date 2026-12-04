@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="presentation">
+  <defs>
+    <linearGradient id="qGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8cf92" />
+      <stop offset="0.45" stop-color="#c6a45a" />
+      <stop offset="1" stop-color="#8f6d29" />
+    </linearGradient>
+    <linearGradient id="qCover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123c32" />
+      <stop offset="1" stop-color="#0a2a23" />
+    </linearGradient>
+    <linearGradient id="qPage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0" />
+      <stop offset="1" stop-color="#e5d3a8" />
+    </linearGradient>
+    <radialGradient id="qGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe6a6" stop-opacity="0.75" />
+      <stop offset="0.55" stop-color="#f7c65f" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#f7c65f" stop-opacity="0" />
+    </radialGradient>
+    <filter id="qShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#04140f" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- background arch lattice -->
+  <g fill="none" stroke="#c6a45a" stroke-width="1.1" opacity="0.22">
+    <path d="M470 400V150c0-74 58-132 132-132s132 58 132 132v250" />
+    <path d="M500 400V156c0-56 44-102 102-102s102 46 102 102v244" />
+    <path d="M540 400V168c0-36 28-66 62-66s62 30 62 66v232" />
+    <path d="M602 66v334" />
+    <path d="M470 250h264M470 330h264M500 180h204M500 300h204" opacity="0.6" />
+    <circle cx="602" cy="150" r="42" opacity="0.7" />
+    <path d="M602 108l30 42-30 42-30-42Z" opacity="0.7" />
+  </g>
+
+  <!-- lantern glow -->
+  <circle cx="700" cy="250" r="120" fill="url(#qGlow)" />
+
+  <!-- rehal -->
+  <g filter="url(#qShadow)">
+    <path d="M232 330l120-30 120 30-20 30H252Z" fill="url(#qGold)" opacity="0.85" />
+    <path d="M258 300l104-24 104 24-14 26H272Z" fill="#7a5b1f" opacity="0.55" />
+  </g>
+
+  <!-- ornate Quran -->
+  <g filter="url(#qShadow)" transform="rotate(-6 352 200)">
+    <path d="M238 118h228a10 10 0 0 1 10 10v168a10 10 0 0 1-10 10H238a10 10 0 0 1-10-10V128a10 10 0 0 1 10-10Z" fill="url(#qCover)" stroke="url(#qGold)" stroke-width="4" />
+    <path d="M250 130h204v156H250Z" fill="none" stroke="url(#qGold)" stroke-width="2" opacity="0.9" />
+    <path d="M262 142h180v132H262Z" fill="none" stroke="#c6a45a" stroke-width="1.2" opacity="0.6" />
+    <!-- corner ornaments -->
+    <g fill="none" stroke="url(#qGold)" stroke-width="2" opacity="0.9">
+      <path d="M262 142h26M262 142v26M442 274h-26M442 274v-26M262 274h26M262 274v-26M442 142h-26M442 142v26" />
+    </g>
+    <!-- central medallion -->
+    <g transform="translate(352 208)">
+      <circle r="66" fill="none" stroke="url(#qGold)" stroke-width="2" opacity="0.9" />
+      <circle r="54" fill="none" stroke="#c6a45a" stroke-width="1.2" opacity="0.7" />
+      <g fill="none" stroke="url(#qGold)" stroke-width="1.6">
+        <path d="M0-46 32-16 20 24 0 46-20 24-32-16Z" />
+        <path d="M0-30 20-10 12 14 0 30-12 14-20-10Z" opacity="0.8" />
+        <circle r="10" />
+        <path d="M0-46V-30M0 30v16M-32-16l12 8M20 24l12 8M32-16l-12 8M-20 24l-12 8" opacity="0.7" />
+      </g>
+      <circle r="3.5" fill="url(#qGold)" stroke="none" />
+    </g>
+    <!-- spine -->
+    <path d="M352 122v172" stroke="url(#qGold)" stroke-width="2" opacity="0.35" />
+  </g>
+
+  <!-- lantern -->
+  <g filter="url(#qShadow)">
+    <path d="M690 268h22M701 268v-22" stroke="url(#qGold)" stroke-width="3" strokeLinecap="round" />
+    <path d="M680 246h42l-6-16h-30Z" fill="url(#qGold)" />
+    <path d="M676 246h50v44a10 10 0 0 1-10 10h-30a10 10 0 0 1-10-10Z" fill="url(#qCover)" stroke="url(#qGold)" stroke-width="2" />
+    <path d="M686 250h30v40h-30Z" fill="#f8df95" opacity="0.55" />
+    <path d="M701 252c8 8 8 20 0 30-8-10-8-22 0-30Z" fill="#ffe9ac" opacity="0.9" />
+    <path d="M676 300h50" stroke="url(#qGold)" stroke-width="2" />
+    <path d="M684 312h34l-6 12h-22Z" fill="url(#qGold)" opacity="0.9" />
+    <path d="M676 286h50M676 274h50" stroke="#c6a45a" stroke-width="1" opacity="0.4" />
+  </g>
+</svg>

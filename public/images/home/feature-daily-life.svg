@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-labelledby="title">
+  <title id="title">A fresh green sprout with two leaves</title>
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f9b5f" />
+      <stop offset="0.55" stop-color="#1f7646" />
+      <stop offset="1" stop-color="#0c5231" />
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#71bd79" />
+      <stop offset="0.6" stop-color="#2f8a50" />
+      <stop offset="1" stop-color="#14613a" />
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6a45a" />
+      <stop offset="1" stop-color="#84652b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0" stop-color="#e8c77d" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#e8c77d" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#173a2b" flood-opacity="0.22" />
+    </filter>
+  </defs>
+  <circle cx="200" cy="142" r="105" fill="url(#glow)" />
+  <g filter="url(#soft)">
+    <path d="M199 228c-4-45-3-88 3-131" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round" />
+    <path d="M201 155c-36-4-66-26-73-58 38-8 69 8 82 44Z" fill="url(#leafLight)" stroke="#0a432b" stroke-width="4" stroke-linejoin="round" />
+    <path d="M203 137c6-36 35-60 72-61 2 38-20 68-57 77Z" fill="url(#leaf)" stroke="#0a432b" stroke-width="4" stroke-linejoin="round" />
+    <path d="M134 102c24 2 44 16 57 39M264 82c-25 7-45 25-54 49" fill="none" stroke="#a9d99f" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+    <path d="M152 219h98" fill="none" stroke="#a77f35" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+  </g>
+</svg>

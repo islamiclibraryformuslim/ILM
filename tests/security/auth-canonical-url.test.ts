@@ -17,7 +17,7 @@ const originalAuthUrl = process.env.AUTH_URL;
 const originalNextAuthUrl = process.env.NEXTAUTH_URL;
 
 async function loadAuth() {
-  vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://noor.test");
+  vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://ilm.test");
   vi.stubEnv("AUTH_SECRET", "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789");
   vi.stubEnv("AUTH_TRUST_HOST", "true");
   vi.resetModules();
@@ -48,7 +48,7 @@ describe("Auth.js canonical URL", () => {
     await loadAuth();
 
     expect(mocks.nextAuth).toHaveBeenCalledTimes(1);
-    expect(process.env.AUTH_URL).toBe("https://noor.test");
+    expect(process.env.AUTH_URL).toBe("https://ilm.test");
   });
 
   it("overrides conflicting Auth.js URL settings", async () => {
@@ -56,6 +56,6 @@ describe("Auth.js canonical URL", () => {
     vi.stubEnv("NEXTAUTH_URL", "https://attacker.test");
     await loadAuth();
 
-    expect(process.env.AUTH_URL).toBe("https://noor.test");
+    expect(process.env.AUTH_URL).toBe("https://ilm.test");
   });
 });

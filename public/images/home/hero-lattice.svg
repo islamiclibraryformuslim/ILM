@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="presentation">
+  <defs>
+    <pattern id="ilm-girih" width="200" height="200" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#d6bd84" stroke-width="1.15" stroke-linejoin="round">
+        <rect x="56" y="56" width="88" height="88" />
+        <rect x="56" y="56" width="88" height="88" transform="rotate(45 100 100)" />
+        <circle cx="100" cy="100" r="28" />
+        <path d="M100 0v38M100 162v38M0 100h38M162 100h38" />
+        <path d="M144 56 178 22M56 144 22 178M144 144l34 34M56 56 22 22" opacity="0.7" />
+        <path d="M100 72l28 28-28 28-28-28Z" opacity="0.85" />
+        <circle cx="100" cy="100" r="4" fill="#d6bd84" stroke="none" />
+        <path d="M0 0h200v200H0Z" opacity="0.18" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#ilm-girih)" opacity="0.42" />
+</svg>

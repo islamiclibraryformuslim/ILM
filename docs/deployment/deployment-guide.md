@@ -14,8 +14,9 @@ Copy `.env.example` and set every production value. Do not commit `.env`.
 
 | Variable | Requirement |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection string used by the application, migrations, and Postgres rate limiting. Use host `postgres` in Compose and `localhost` for native local runs. |
-| `SHADOW_DATABASE_URL` | Separate database used only by `npm run db:verify`; never point it at `DATABASE_URL`. |
+| `DATABASE_URL` | PostgreSQL connection string used by host-run Prisma commands, migrations, and Postgres rate limiting. Use host `localhost` for native local runs. The Compose app container receives a URL that uses the `postgres` service hostname. |
+| `SHADOW_DATABASE_URL` | Separate database used only by `npm run db:verify`; never point it at `DATABASE_URL`. It must use host `localhost` for host-run verification and a database name distinct from `POSTGRES_DB` (for example `ilm_shadow`). |
+| `DOCKER_DATABASE_URL` | Optional override for the Compose app container's `DATABASE_URL`. Leave unset to use the built-in `postgres` service URL; set it only when the container must use an external database. |
 | `AUTH_SECRET` | Long random secret; rotate on exposure. |
 | `AUTH_TRUST_HOST` | Auth.js host-trust setting; set it deliberately. The application sets Auth.js `AUTH_URL` from `NEXT_PUBLIC_APP_URL`, so a separate `AUTH_URL` or `NEXTAUTH_URL` is not required and conflicting values are overridden. |
 | `TRUST_PROXY` | `true` only behind a single trusted proxy that strips client-supplied forwarding headers and sets the rightmost `X-Forwarded-For` value to the real client address. Compose preserves the existing default of `false`. |
@@ -54,7 +55,9 @@ docker compose up --build --detach
 
 Compose passes `NEXT_PUBLIC_APP_URL` as a non-secret build argument and as a runtime variable. It does not pass secrets as build arguments. The application and PostgreSQL ports are bound to loopback by default; terminate TLS at a reverse proxy and override the ports only when the surrounding network requires it.
 
-Compose waits for PostgreSQL readiness but does not run migrations or seed data. Run `prisma migrate deploy` through the agreed deployment job using the same `DATABASE_URL` before exposing the application.
+The app container always talks to PostgreSQL through the `postgres` service hostname. Do not copy a host-run `DATABASE_URL` containing `localhost` into the container; leave `DOCKER_DATABASE_URL` unset unless you are intentionally using an external database.
+
+Compose waits for PostgreSQL readiness but does not run migrations or seed data. Run `prisma migrate deploy` through the agreed deployment job using the same database URL before exposing the application. Run `npm run db:verify` from the host with `localhost` URLs, or against the deployment database from an environment that can reach it.
 
 ## Health check
 

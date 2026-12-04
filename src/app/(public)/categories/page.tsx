@@ -8,7 +8,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Categories",
-  description: "Browse Noor's existing study modules and library tools by purpose.",
+  description: "Browse ILM's existing study modules and library tools by purpose.",
 };
 
 const groups: {
@@ -63,7 +63,7 @@ export default function CategoriesPage() {
       <PageHero
         eyebrow="Categories"
         title="Find a path through the library."
-        description="Browse the existing Noor modules and tools by the kind of learning you want to do. The primary navigation remains the fastest route to the core areas."
+        description="Browse the existing ILM modules and tools by the kind of learning you want to do. The primary navigation remains the fastest route to the core areas."
         breadcrumbs={[{ label: "Categories" }]}
         icon={<HomeIcon name="categories" className="h-500 w-500" />}
         actions={<ActionLink href="/search" variant="gold" size="md">Search all content</ActionLink>}

@@ -3,9 +3,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const questions = [
   {
-    question: "What is Noor-e-Islam?",
+    question: "What is ILM?",
     answer:
-      "Noor-e-Islam is an Islamic knowledge library organized around the Quran, Hadith, Dua, fundamentals, guidance, and learning stories. This foundation build presents the structure before verified content is added.",
+      "ILM, the Islamic Library for Muslim, is an Islamic knowledge library organized around the Quran, Hadith, Dua, fundamentals, guidance, and learning stories. This foundation build presents the structure before verified content is added.",
   },
   {
     question: "Do I need an account to read?",

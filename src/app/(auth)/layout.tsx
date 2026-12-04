@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
-import { NoorArchitecture } from "@/components/visual/NoorArchitecture";
+import { IlmArchitecture } from "@/components/visual/IlmArchitecture";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -14,12 +14,12 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <NoorArchitecture variant="hero" className="pointer-events-none absolute -right-300 top-200 h-[70%] w-full text-brand-gold/15" preserveAspectRatio="xMidYMid slice" />
+        <IlmArchitecture variant="hero" className="pointer-events-none absolute -right-300 top-200 h-[70%] w-full text-brand-gold/15" preserveAspectRatio="xMidYMid slice" />
         <div className="relative">
           <Logo tone="dark" />
         </div>
         <div className="relative mt-auto max-w-[520px] pb-300">
-          <p className="text-caption-3 uppercase tracking-[0.22em] text-brand-gold">Noor-e-Islam</p>
+          <p className="text-caption-3 uppercase tracking-[0.22em] text-brand-gold">ILM — Islamic Library for Muslim</p>
           <h2 className="mt-200 text-balance text-heading-2 text-brand-surface">Knowledge that illuminates life.</h2>
           <p className="mt-300 max-w-prose text-body-3 text-brand-surface/70">
             A calm, reference-first space for the Quran, authentic Hadith and everyday Islamic learning.

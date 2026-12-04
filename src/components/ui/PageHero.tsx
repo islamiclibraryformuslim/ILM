@@ -11,6 +11,7 @@ export function PageHero({
   actions,
   aside,
   compact = false,
+  titleClassName = "",
 }: {
   eyebrow: string;
   title: string;
@@ -20,6 +21,7 @@ export function PageHero({
   actions?: ReactNode;
   aside?: ReactNode;
   compact?: boolean;
+  titleClassName?: string;
 }) {
   return (
     <section
@@ -46,7 +48,7 @@ export function PageHero({
               </div>
             ) : null}
             <p className="text-caption-3 uppercase tracking-[0.22em] text-brand-gold">{eyebrow}</p>
-            <h1 className="mt-200 max-w-[16ch] text-balance text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-brand-surface">
+            <h1 className={`mt-200 max-w-[16ch] text-balance text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-brand-surface ${titleClassName}`}>
               {title}
             </h1>
             <p className="mt-300 max-w-prose text-body-3 text-brand-surface/75">{description}</p>

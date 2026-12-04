@@ -4,21 +4,21 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const sourcePath = resolve(root, "src/lib/brand/noor-mark.ts");
+const sourcePath = resolve(root, "src/lib/brand/ilm-mark.ts");
 const source = readFileSync(sourcePath, "utf8");
 const constantNames = [
-  "NOOR_MARK_VIEWBOX",
-  "NOOR_MARK_ICON_RADIUS",
-  "NOOR_MARK_OUTER",
-  "NOOR_MARK_SIDE_LEFT",
-  "NOOR_MARK_SIDE_RIGHT",
-  "NOOR_MARK_INNER",
-  "NOOR_MARK_STAR",
-  "NOOR_MARK_BOOK_LEFT",
-  "NOOR_MARK_BOOK_RIGHT",
-  "NOOR_MARK_BOOK_SPINE",
-  "NOOR_MARK_BOOK_STROKE_WIDTH",
-  "NOOR_MARK_PALETTE",
+  "ILM_MARK_VIEWBOX",
+  "ILM_MARK_ICON_RADIUS",
+  "ILM_MARK_OUTER",
+  "ILM_MARK_SIDE_LEFT",
+  "ILM_MARK_SIDE_RIGHT",
+  "ILM_MARK_INNER",
+  "ILM_MARK_STAR",
+  "ILM_MARK_BOOK_LEFT",
+  "ILM_MARK_BOOK_RIGHT",
+  "ILM_MARK_BOOK_SPINE",
+  "ILM_MARK_BOOK_STROKE_WIDTH",
+  "ILM_MARK_PALETTE",
 ];
 
 function constant(name) {
@@ -28,9 +28,14 @@ function constant(name) {
 }
 
 const mark = Object.fromEntries(constantNames.map((name) => [name, constant(name)]));
-const palette = mark.NOOR_MARK_PALETTE;
+const palette = mark.ILM_MARK_PALETTE;
 const fontBase64 = readFileSync(resolve(root, "node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2")).toString("base64");
 const fontCss = `@font-face{font-family:Geist;src:url(data:font/woff2;base64,${fontBase64}) format("woff2");font-style:normal;font-weight:100 900}`;
+const arabicFont = "Noto Naskh Arabic, Amiri, Segoe UI, Geeza Pro, Traditional Arabic, serif";
+const brand = {
+  arabic: "عِلْم",
+  english: "Islamic Library for Muslim",
+};
 
 const outputs = [];
 
@@ -46,19 +51,19 @@ function writeSvg(relativePath, width, height, label, body, viewBox = `0 0 ${wid
 function symbolGroup({ architecture, book, transform = "" }) {
   const transformAttribute = transform ? ` transform="${transform}"` : "";
   return `  <g${transformAttribute}>
-    <path d="${mark.NOOR_MARK_OUTER}" fill="${architecture}"/>
-    <path d="${mark.NOOR_MARK_SIDE_LEFT}" fill="${architecture}"/>
-    <path d="${mark.NOOR_MARK_SIDE_RIGHT}" fill="${architecture}"/>
-    <path d="${mark.NOOR_MARK_INNER}" fill="${architecture}"/>
-    <path d="${mark.NOOR_MARK_STAR}" fill="${architecture}"/>
-    <path d="${mark.NOOR_MARK_BOOK_LEFT}" fill="${book}" stroke="${architecture}" stroke-width="${mark.NOOR_MARK_BOOK_STROKE_WIDTH}" stroke-linejoin="round"/>
-    <path d="${mark.NOOR_MARK_BOOK_RIGHT}" fill="${book}" stroke="${architecture}" stroke-width="${mark.NOOR_MARK_BOOK_STROKE_WIDTH}" stroke-linejoin="round"/>
-    <path d="${mark.NOOR_MARK_BOOK_SPINE}" fill="none" stroke="${architecture}" stroke-width="${mark.NOOR_MARK_BOOK_STROKE_WIDTH}" stroke-linecap="round"/>
+    <path d="${mark.ILM_MARK_OUTER}" fill="${architecture}"/>
+    <path d="${mark.ILM_MARK_SIDE_LEFT}" fill="${architecture}"/>
+    <path d="${mark.ILM_MARK_SIDE_RIGHT}" fill="${architecture}"/>
+    <path d="${mark.ILM_MARK_INNER}" fill="${architecture}"/>
+    <path d="${mark.ILM_MARK_STAR}" fill="${architecture}"/>
+    <path d="${mark.ILM_MARK_BOOK_LEFT}" fill="${book}" stroke="${architecture}" stroke-width="${mark.ILM_MARK_BOOK_STROKE_WIDTH}" stroke-linejoin="round"/>
+    <path d="${mark.ILM_MARK_BOOK_RIGHT}" fill="${book}" stroke="${architecture}" stroke-width="${mark.ILM_MARK_BOOK_STROKE_WIDTH}" stroke-linejoin="round"/>
+    <path d="${mark.ILM_MARK_BOOK_SPINE}" fill="none" stroke="${architecture}" stroke-width="${mark.ILM_MARK_BOOK_STROKE_WIDTH}" stroke-linecap="round"/>
   </g>`;
 }
 
 function symbolTile() {
-  return `  <rect width="64" height="64" rx="${mark.NOOR_MARK_ICON_RADIUS}" fill="${palette.forest}"/>
+  return `  <rect width="64" height="64" rx="${mark.ILM_MARK_ICON_RADIUS}" fill="${palette.forest}"/>
 ${symbolGroup({ architecture: palette.gold, book: palette.ivory })}`;
 }
 
@@ -70,95 +75,108 @@ function symbolMonochrome(transform = "") {
   return symbolGroup({ architecture: palette.charcoal, book: palette.charcoal, transform });
 }
 
-function wordmark({ x, y, size, fill, anchor = "start", tagline, taglineSize, taglineFill }) {
-  return `  <text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-family="Geist, sans-serif" font-size="${size}" font-weight="600">Noor</text>
-  <text x="${x}" y="${tagline}" text-anchor="${anchor}" fill="${taglineFill}" font-family="Geist, sans-serif" font-size="${taglineSize}" font-weight="500">Knowledge and light</text>`;
+function wordmark({ x, y, size, fill, anchor = "start", englishY, englishSize, englishFill, englishAnchor = anchor }) {
+  return `  <text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-family="${arabicFont}" font-size="${size}" font-weight="600" direction="rtl" unicode-bidi="isolate" lang="ar">${brand.arabic}</text>
+  <text x="${x}" y="${englishY}" text-anchor="${englishAnchor}" fill="${englishFill}" font-family="Geist, sans-serif" font-size="${englishSize}" font-weight="600" letter-spacing="1.1">${brand.english}</text>`;
+}
+
+function compactWordmark({ x, y, size, fill, anchor = "start" }) {
+  return `  <text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-family="${arabicFont}" font-size="${size}" font-weight="600" direction="rtl" unicode-bidi="isolate" lang="ar">${brand.arabic}</text>`;
 }
 
 function generateSvgSources() {
-  writeSvg("src/app/icon.svg", 64, 64, "App symbol", symbolTile(), mark.NOOR_MARK_VIEWBOX);
-  writeSvg("public/brand/logo/noor-mark-light.svg", 64, 64, "Noor symbol", symbolTile(), mark.NOOR_MARK_VIEWBOX);
-  writeSvg("public/brand/logo/noor-mark-dark.svg", 64, 64, "Noor symbol", symbolTransparent(), mark.NOOR_MARK_VIEWBOX);
-  writeSvg("public/brand/logo/noor-mark-monochrome.svg", 64, 64, "Noor symbol", symbolMonochrome(), mark.NOOR_MARK_VIEWBOX);
+  writeSvg("src/app/icon.svg", 64, 64, "ILM app symbol", symbolTile(), mark.ILM_MARK_VIEWBOX);
+  writeSvg("public/brand/logo/ilm-mark-light.svg", 64, 64, "ILM symbol", symbolTile(), mark.ILM_MARK_VIEWBOX);
+  writeSvg("public/brand/logo/ilm-mark-dark.svg", 64, 64, "ILM symbol", symbolTransparent(), mark.ILM_MARK_VIEWBOX);
+  writeSvg("public/brand/logo/ilm-mark-monochrome.svg", 64, 64, "ILM symbol", symbolMonochrome(), mark.ILM_MARK_VIEWBOX);
 
   writeSvg(
-    "public/brand/logo/noor-logo-primary.svg",
+    "public/brand/logo/ilm-logo-primary.svg",
     720,
-    400,
-    "Noor primary logo",
-    `  <rect width="720" height="400" rx="32" fill="${palette.forest}"/>
-${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(264 48) scale(3)" })}
-${wordmark({ x: 360, y: 318, size: 96, fill: palette.ivory, anchor: "middle", tagline: 360, taglineSize: 24, taglineFill: palette.gold })}`,
+    480,
+    "ILM primary logo",
+    `  <rect width="720" height="480" rx="32" fill="${palette.forest}"/>
+${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(280 48) scale(2.5)" })}
+${wordmark({ x: 360, y: 318, size: 84, fill: palette.ivory, anchor: "middle", englishY: 362, englishSize: 22, englishFill: palette.gold })}`,
   );
 
   writeSvg(
-    "public/brand/logo/noor-wordmark-light.svg",
-    240,
-    80,
-    "Noor wordmark",
-    wordmark({ x: 120, y: 42, size: 42, fill: palette.charcoal, anchor: "middle", tagline: 68, taglineSize: 11, taglineFill: "#7a5b1f" }),
+    "public/brand/logo/ilm-wordmark-light.svg",
+    320,
+    120,
+    "ILM wordmark",
+    wordmark({ x: 160, y: 60, size: 52, fill: palette.charcoal, anchor: "middle", englishY: 99, englishSize: 14, englishFill: "#7a5b1f" }),
   );
   writeSvg(
-    "public/brand/logo/noor-wordmark-dark.svg",
-    240,
-    80,
-    "Noor wordmark",
-    wordmark({ x: 120, y: 42, size: 42, fill: palette.ivory, anchor: "middle", tagline: 68, taglineSize: 11, taglineFill: palette.gold }),
+    "public/brand/logo/ilm-wordmark-dark.svg",
+    320,
+    120,
+    "ILM wordmark",
+    wordmark({ x: 160, y: 60, size: 52, fill: palette.ivory, anchor: "middle", englishY: 99, englishSize: 14, englishFill: palette.gold }),
   );
 
   writeSvg(
-    "public/brand/logo/noor-lockup-horizontal-light.svg",
-    360,
-    64,
-    "Noor horizontal logo",
+    "public/brand/logo/ilm-lockup-horizontal-light.svg",
+    420,
+    96,
+    "ILM horizontal logo",
     `${symbolTile()}
-${wordmark({ x: 80, y: 31, size: 30, fill: palette.charcoal, tagline: 50, taglineSize: 10, taglineFill: "#7a5b1f" })}`,
+${wordmark({ x: 84, y: 39, size: 30, fill: palette.charcoal, englishY: 69, englishSize: 11, englishFill: "#7a5b1f" })}`,
   );
   writeSvg(
-    "public/brand/logo/noor-lockup-horizontal-dark.svg",
-    360,
-    64,
-    "Noor horizontal logo",
+    "public/brand/logo/ilm-lockup-horizontal-dark.svg",
+    420,
+    96,
+    "ILM horizontal logo",
     `${symbolTransparent()}
-${wordmark({ x: 80, y: 31, size: 30, fill: palette.ivory, tagline: 50, taglineSize: 10, taglineFill: palette.gold })}`,
+${wordmark({ x: 84, y: 39, size: 30, fill: palette.ivory, englishY: 69, englishSize: 11, englishFill: palette.gold })}`,
   );
   writeSvg(
-    "public/brand/logo/noor-lockup-horizontal-monochrome.svg",
-    360,
-    64,
-    "Noor horizontal logo",
+    "public/brand/logo/ilm-lockup-horizontal-monochrome.svg",
+    420,
+    96,
+    "ILM horizontal logo",
     `${symbolMonochrome()}
-${wordmark({ x: 80, y: 31, size: 30, fill: palette.charcoal, tagline: 50, taglineSize: 10, taglineFill: palette.charcoal })}`,
+${wordmark({ x: 84, y: 39, size: 30, fill: palette.charcoal, englishY: 69, englishSize: 11, englishFill: palette.charcoal })}`,
   );
 
   writeSvg(
-    "public/brand/logo/noor-lockup-stacked-light.svg",
-    240,
-    132,
-    "Noor stacked logo",
-    `  <rect x="88" y="0" width="64" height="64" rx="${mark.NOOR_MARK_ICON_RADIUS}" fill="${palette.forest}"/>
-${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(88 0)" })}
-${wordmark({ x: 120, y: 94, size: 34, fill: palette.charcoal, anchor: "middle", tagline: 118, taglineSize: 11, taglineFill: "#7a5b1f" })}`,
+    "public/brand/logo/ilm-lockup-stacked-light.svg",
+    300,
+    200,
+    "ILM stacked logo",
+    `  <rect x="118" y="0" width="64" height="64" rx="${mark.ILM_MARK_ICON_RADIUS}" fill="${palette.forest}"/>
+${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(118 0)" })}
+${wordmark({ x: 150, y: 126, size: 42, fill: palette.charcoal, anchor: "middle", englishY: 166, englishSize: 12, englishFill: "#7a5b1f" })}`,
   );
   writeSvg(
-    "public/brand/logo/noor-lockup-stacked-dark.svg",
-    240,
-    132,
-    "Noor stacked logo",
-    `${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(88 0)" })}
-${wordmark({ x: 120, y: 94, size: 34, fill: palette.ivory, anchor: "middle", tagline: 118, taglineSize: 11, taglineFill: palette.gold })}`,
+    "public/brand/logo/ilm-lockup-stacked-dark.svg",
+    300,
+    200,
+    "ILM stacked logo",
+    `${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(118 0)" })}
+${wordmark({ x: 150, y: 126, size: 42, fill: palette.ivory, anchor: "middle", englishY: 166, englishSize: 12, englishFill: palette.gold })}`,
+  );
+
+  writeSvg(
+    "public/brand/logo/ilm-mark-compact.svg",
+    64,
+    64,
+    "ILM compact wordmark",
+    `  <rect width="64" height="64" rx="${mark.ILM_MARK_ICON_RADIUS}" fill="${palette.forest}"/>
+${compactWordmark({ x: 32, y: 45, size: 38, fill: palette.gold, anchor: "middle" })}`,
+    mark.ILM_MARK_VIEWBOX,
   );
 
   writeSvg(
     "public/og-image.svg",
     1200,
     630,
-    "Noor-e-Islam",
+    "ILM — Islamic Library for Muslim",
     `  <rect width="1200" height="630" fill="${palette.ivory}"/>
   <rect x="64" y="64" width="1072" height="502" rx="32" fill="${palette.forest}"/>
-${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(150 187) scale(4)" })}
-  <text x="450" y="330" fill="${palette.ivory}" font-family="Geist, sans-serif" font-size="120" font-weight="600">Noor</text>
-  <text x="452" y="392" fill="${palette.gold}" font-family="Geist, sans-serif" font-size="34" font-weight="500">Islamic knowledge with clear sources</text>`,
+${symbolGroup({ architecture: palette.gold, book: palette.ivory, transform: "translate(150 207) scale(4)" })}
+${wordmark({ x: 470, y: 340, size: 120, fill: palette.ivory, englishY: 400, englishSize: 30, englishFill: palette.gold })}`,
   );
 }
 
@@ -209,24 +227,24 @@ async function main() {
   }
 
   const icon = "src/app/icon.svg";
-  for (const size of [16, 32, 48, 180, 192, 512]) {
+  for (const size of [16, 32, 48]) {
     await render(icon, `public/brand/icons/favicon-${size}.png`, size, size);
   }
   await render(icon, "public/brand/icons/apple-touch-icon.png", 180, 180);
   await render(icon, "public/brand/icons/pwa-icon-192.png", 192, 192);
   await render(icon, "public/brand/icons/pwa-icon-512.png", 512, 512);
 
-  await render("public/brand/logo/noor-mark-light.svg", "public/brand/logo/png/noor-mark-light-512.png", 512, 512);
-  await render("public/brand/logo/noor-mark-dark.svg", "public/brand/logo/png/noor-mark-dark-512.png", 512, 512);
-  await render("public/brand/logo/noor-mark-monochrome.svg", "public/brand/logo/png/noor-mark-monochrome-512.png", 512, 512);
-  await render("public/brand/logo/noor-logo-primary.svg", "public/brand/logo/png/noor-logo-primary-1x.png", 720, 400);
-  await render("public/brand/logo/noor-logo-primary.svg", "public/brand/logo/png/noor-logo-primary-2x.png", 1440, 800);
-  await render("public/brand/logo/noor-lockup-horizontal-light.svg", "public/brand/logo/png/noor-lockup-horizontal-light-2x.png", 720, 128);
-  await render("public/brand/logo/noor-lockup-horizontal-light.svg", "public/brand/logo/png/noor-lockup-horizontal-light-4x.png", 1440, 256);
-  await render("public/brand/logo/noor-lockup-horizontal-dark.svg", "public/brand/logo/png/noor-lockup-horizontal-dark-2x.png", 720, 128);
-  await render("public/brand/logo/noor-lockup-horizontal-dark.svg", "public/brand/logo/png/noor-lockup-horizontal-dark-4x.png", 1440, 256);
-  await render("public/brand/logo/noor-lockup-stacked-light.svg", "public/brand/logo/png/noor-lockup-stacked-light-2x.png", 480, 264);
-  await render("public/brand/logo/noor-lockup-stacked-dark.svg", "public/brand/logo/png/noor-lockup-stacked-dark-2x.png", 480, 264);
+  await render("public/brand/logo/ilm-mark-light.svg", "public/brand/logo/png/ilm-mark-light-512.png", 512, 512);
+  await render("public/brand/logo/ilm-mark-dark.svg", "public/brand/logo/png/ilm-mark-dark-512.png", 512, 512);
+  await render("public/brand/logo/ilm-mark-monochrome.svg", "public/brand/logo/png/ilm-mark-monochrome-512.png", 512, 512);
+  await render("public/brand/logo/ilm-logo-primary.svg", "public/brand/logo/png/ilm-logo-primary-1x.png", 720, 480);
+  await render("public/brand/logo/ilm-logo-primary.svg", "public/brand/logo/png/ilm-logo-primary-2x.png", 1440, 960);
+  await render("public/brand/logo/ilm-lockup-horizontal-light.svg", "public/brand/logo/png/ilm-lockup-horizontal-light-2x.png", 840, 192);
+  await render("public/brand/logo/ilm-lockup-horizontal-light.svg", "public/brand/logo/png/ilm-lockup-horizontal-light-4x.png", 1680, 384);
+  await render("public/brand/logo/ilm-lockup-horizontal-dark.svg", "public/brand/logo/png/ilm-lockup-horizontal-dark-2x.png", 840, 192);
+  await render("public/brand/logo/ilm-lockup-horizontal-dark.svg", "public/brand/logo/png/ilm-lockup-horizontal-dark-4x.png", 1680, 384);
+  await render("public/brand/logo/ilm-lockup-stacked-light.svg", "public/brand/logo/png/ilm-lockup-stacked-light-2x.png", 600, 400);
+  await render("public/brand/logo/ilm-lockup-stacked-dark.svg", "public/brand/logo/png/ilm-lockup-stacked-dark-2x.png", 600, 400);
   await render("public/og-image.svg", "public/brand/social/og-default.png", 1200, 630);
 
   const icoImages = [16, 32, 48].map((size) => ({

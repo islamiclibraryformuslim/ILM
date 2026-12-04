@@ -107,14 +107,14 @@ describe("same-origin and host protection", () => {
 
   it("accepts a configured non-canonical origin", async () => {
     const { guard, origin } = await loadGuard({
-      NEXT_PUBLIC_APP_URL: "https://noor-ci.test",
-      CSRF_ALLOWED_ORIGINS: "https://admin.noor-ci.test,https://noor-ci.test",
+      NEXT_PUBLIC_APP_URL: "https://ilm-ci.test",
+      CSRF_ALLOWED_ORIGINS: "https://admin.ilm-ci.test,https://ilm-ci.test",
     });
 
-    const request = new NextRequest("https://noor-ci.test/api/v1/corrections", {
+    const request = new NextRequest("https://ilm-ci.test/api/v1/corrections", {
       method: "POST",
       headers: {
-        origin: "https://admin.noor-ci.test",
+        origin: "https://admin.ilm-ci.test",
         host: new URL(origin).host,
       },
     });
@@ -124,15 +124,15 @@ describe("same-origin and host protection", () => {
 
   it("rejects localhost when a CI canonical origin is configured", async () => {
     const { guard } = await loadGuard({
-      NEXT_PUBLIC_APP_URL: "https://noor-ci.test",
-      CSRF_ALLOWED_ORIGINS: "https://noor-ci.test",
+      NEXT_PUBLIC_APP_URL: "https://ilm-ci.test",
+      CSRF_ALLOWED_ORIGINS: "https://ilm-ci.test",
     });
 
-    const request = new NextRequest("https://noor-ci.test/api/v1/corrections", {
+    const request = new NextRequest("https://ilm-ci.test/api/v1/corrections", {
       method: "POST",
       headers: {
         origin: "http://localhost:3000",
-        host: "noor-ci.test",
+        host: "ilm-ci.test",
       },
     });
 
@@ -141,15 +141,15 @@ describe("same-origin and host protection", () => {
 
   it("keeps a CI canonical origin usable", async () => {
     const { guard } = await loadGuard({
-      NEXT_PUBLIC_APP_URL: "https://noor-ci.test",
-      CSRF_ALLOWED_ORIGINS: "https://noor-ci.test",
+      NEXT_PUBLIC_APP_URL: "https://ilm-ci.test",
+      CSRF_ALLOWED_ORIGINS: "https://ilm-ci.test",
     });
 
-    const request = new NextRequest("https://noor-ci.test/api/v1/corrections", {
+    const request = new NextRequest("https://ilm-ci.test/api/v1/corrections", {
       method: "POST",
       headers: {
-        origin: "https://noor-ci.test",
-        host: "noor-ci.test",
+        origin: "https://ilm-ci.test",
+        host: "ilm-ci.test",
       },
     });
 

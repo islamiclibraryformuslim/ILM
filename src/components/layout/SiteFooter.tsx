@@ -59,7 +59,7 @@ export function SiteFooter() {
             <p className="mt-200 max-w-prose text-body-6 text-brand-surface/70">
               A reference driven Islamic knowledge library designed for clarity and long term learning.
             </p>
-            <p className="mt-200 text-caption-4 uppercase tracking-[0.18em] text-brand-gold">Knowledge and light</p>
+            <p className="mt-200 text-caption-4 uppercase tracking-[0.18em] text-brand-gold">Islamic Library for Muslim</p>
           </div>
 
           <nav aria-label="Module links">
@@ -102,7 +102,7 @@ export function SiteFooter() {
         <Container className="flex flex-col gap-200 py-300 text-caption-4 text-brand-surface/60 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-200">
             <LanguageSelector tone="dark" />
-            <p>© {new Date().getFullYear()} Noor-e-Islam. Foundation build.</p>
+            <p>© {new Date().getFullYear()} ILM — Islamic Library for Muslim. Foundation build.</p>
           </div>
           <p>Demonstration content only. Not a public religious content release.</p>
         </Container>

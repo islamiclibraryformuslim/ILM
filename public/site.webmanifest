@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Noor-e-Islam",
-  "short_name": "Noor",
-  "description": "A reference driven Islamic knowledge library built for clarity and long term learning.",
+  "name": "ILM — Islamic Library for Muslim",
+  "short_name": "ILM",
+  "description": "Islamic Library for Muslim: a reference driven Islamic knowledge library built for clarity and long term learning.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8f6ef",

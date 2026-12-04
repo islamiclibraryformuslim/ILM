@@ -1,8 +1,8 @@
-# Noor UI Audit — 2026-11-25
+# ILM UI Audit — 2026-11-25
 
 ## Scope and reference
 
-Inspected the current working tree, recent commits, route/layout files, shared UI components, global Tailwind tokens, local artwork, and the written design direction. The current redesign is present as uncommitted working-tree changes; the latest commit (`953327c`) is documentation, and the preceding commits concern platform/security foundations. No homepage screenshot or Figma frame is checked into `docs/assets` (that directory contains two logo graphics), so visual comparison uses `docs/design/NOOR_IMMERSIVE_DESIGN_DIRECTION.md` as the approved reference.
+Inspected the current working tree, recent commits, route/layout files, shared UI components, global Tailwind tokens, local artwork, and the written design direction. The current redesign is present as uncommitted working-tree changes; the latest commit (`953327c`) is documentation, and the preceding commits concern platform/security foundations. No homepage screenshot or Figma frame is checked into `docs/assets` (that directory contains two logo graphics), so visual comparison uses `docs/design/ILM_IMMERSIVE_DESIGN_DIRECTION.md` as the approved reference.
 
 The rendered app was inspected in the in-app browser at desktop `1440×900` and mobile `390×844`. Routes checked in the browser include `/`, `/search`, and `/quran`; other route wrappers and layouts were reviewed in source. All local homepage artwork loaded on `/`, Geist was active, and no horizontal overflow was observed at either viewport. The homepage hero, artwork, and five feature cards match the written immersive direction.
 
@@ -21,7 +21,7 @@ The rendered app was inspected in the in-app browser at desktop `1440×900` and 
 - Homepage desktop/mobile geometry was sound in the inspected sizes: no horizontal overflow, primary action visible on mobile, and all observed local SVG assets loaded.
 - Browser route checks covered `/`, all eight module routes, `/search`, `/donate`, `/privacy`, `/terms`, `/login`, `/register`, `/forgot-password`, `/dashboard`, `/admin`, and an unmatched route. The shared module pages use `ModulePage`; public/auth route headings and layouts rendered without horizontal overflow. The dashboard/admin exception is detailed above.
 - The redesign moves dashboard/admin pages into `src/app/(app)/...`; route groups do not alter their public URLs. No backend changes are recommended.
-- The older `docs/design/NOOR_VISUAL_AUDIT.md` findings about Geist falling back and missing assets describe an earlier state; they are not reproduced in the current tree. The current computed body font is Geist and the current homepage artwork loaded.
+- The older `docs/design/ILM_VISUAL_AUDIT.md` findings about Geist falling back and missing assets describe an earlier state; they are not reproduced in the current tree. The current computed body font is Geist and the current homepage artwork loaded.
 - The first pass did not include a route-wide browser sweep; follow-up inspection covered all public/auth screens, all shared module routes, and protected/error routes as listed above.
 
 ## Fixes applied and verification

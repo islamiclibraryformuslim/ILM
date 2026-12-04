@@ -16,7 +16,7 @@ import { searchQuerySchema } from "@/server/validators/search";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search across Noor-e-Islam modules, references and clearly labelled demonstration records.",
+  description: "Search across ILM modules, references and clearly labelled demonstration records.",
 };
 
 type SearchPageProps = {

@@ -1,4 +1,4 @@
-# Noor-e-Islam foundation image
+# ILM foundation image
 FROM node:22-alpine AS builder
 WORKDIR /app
 

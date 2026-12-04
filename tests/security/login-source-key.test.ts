@@ -7,7 +7,7 @@ function makeRequest(forwardedFor?: string | null): Request {
   if (forwardedFor) {
     headers.set("x-forwarded-for", forwardedFor);
   }
-  return new Request("https://noor.test/login", { method: "POST", headers });
+  return new Request("https://ilm.test/login", { method: "POST", headers });
 }
 
 async function loadSecurityModules(trustProxy: "true" | "false") {
@@ -102,12 +102,12 @@ describe("login source identity", () => {
     };
 
     await authorizeLoginCredentials(
-      { email: "first.user@noor.test", password: "wrong-password" },
+      { email: "first.user@ilm.test", password: "wrong-password" },
       makeRequest("198.51.100.10, 203.0.113.9"),
       deps,
     );
     await authorizeLoginCredentials(
-      { email: "second.user@noor.test", password: "wrong-password" },
+      { email: "second.user@ilm.test", password: "wrong-password" },
       makeRequest("198.51.100.11, 203.0.113.9"),
       deps,
     );

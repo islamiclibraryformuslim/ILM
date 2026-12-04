@@ -15,7 +15,7 @@ export function SearchBox({
   return (
     <form action="/search" method="get" role="search" className={compact ? "w-full" : "w-full max-w-prose"}>
       <label htmlFor={inputId} className="sr-only">
-        Search Noor-e-Islam
+        Search ILM — Islamic Library for Muslim
       </label>
       <div className="relative">
         <svg

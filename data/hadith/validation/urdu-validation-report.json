@@ -1,0 +1,34 @@
+{
+  "approvalStatus": "NOT_APPROVED",
+  "checks": {
+    "correspondenceResolved": false,
+    "extractionCompleteness": false,
+    "numberingConsistency": false
+  },
+  "counts": {
+    "collections": 10,
+    "pdfs": 75,
+    "records": 0,
+    "volumes": 64
+  },
+  "feasibilityCounts": {
+    "TEXT_LAYER_PRESENT_UNVERIFIED": 75
+  },
+  "language": "ur",
+  "limitations": [
+    "No Urdu Hadith records were extracted because the supplied PDFs do not provide a usable hadith-level text layer.",
+    "OCR is required before Urdu text can be structured; no OCR toolchain was available during generation.",
+    "Filename-derived collection, volume, and edition hints are inventory metadata, not verified bibliographic claims.",
+    "Translator, publisher, edition statement, publication date, license, and scholarly grading remain unknown.",
+    "English and Urdu records are not assumed equivalent; cross-language correspondence remains UNRESOLVED."
+  ],
+  "pdfIntegrity": {
+    "sourceDefects": []
+  },
+  "publicationStatus": "STAGED",
+  "records": {
+    "duplicateBodyGroups": {},
+    "duplicateNumbersByUnit": {}
+  },
+  "status": "BLOCKED_OCR_REQUIRED"
+}

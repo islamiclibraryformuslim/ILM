@@ -1,5 +1,7 @@
 # Implementation Report
 
+> Current status addendum (Phase 0.7): this is a historical implementation record. For current readiness, implementation authorization, source/content approval, publication status, and launch status, use `docs/replication-audit/current-readiness-status.md`. The verification results and production-readiness statements below remain point-in-time records, not current launch approval.
+
 ## Verification results
 
 Executed from repository root with Node `v26.13.1` and npm `11.20.0`.

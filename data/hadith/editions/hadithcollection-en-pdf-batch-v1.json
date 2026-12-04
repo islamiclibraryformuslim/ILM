@@ -1,0 +1,33 @@
+{
+  "approvalStatus": "NOT_APPROVED",
+  "editionStatement": null,
+  "id": "hadith-edition:hadithcollection-en-pdf-batch-v1",
+  "language": "en",
+  "languageRole": "TRANSLATION",
+  "license": null,
+  "licenseUrl": null,
+  "note": "Metadata is limited to values actually present in the supplied source PDFs. Translator, publisher, edition statement, publication date, license, and scholarly review were not established by the sources.",
+  "pdfMetadataAuthors": [
+    "Syed Hussaini"
+  ],
+  "pdfMetadataCreationDateRange": [
+    "D:20211207200141+05'30'",
+    "D:20220102165735+05'30'"
+  ],
+  "pdfMetadataCreators": [
+    "Microsoft® Word 2019"
+  ],
+  "pdfMetadataProducers": [
+    "Microsoft® Word 2019"
+  ],
+  "publicationDate": null,
+  "publicationStatus": "STAGED",
+  "publisher": null,
+  "redistributionStatus": "NOT_ESTABLISHED",
+  "reviewer": null,
+  "rightsStatus": "UNKNOWN",
+  "schemaVersion": 1,
+  "sourceWebsite": "www.HadithCollection.com",
+  "title": "HadithCollection.com English PDF batch",
+  "translator": null
+}

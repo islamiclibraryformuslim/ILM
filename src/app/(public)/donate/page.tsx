@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
-  title: "Support Noor-e-Islam",
+  title: "Support ILM",
   description: "Donation architecture is prepared but payments are disabled until a compliant provider is configured.",
 };
 
